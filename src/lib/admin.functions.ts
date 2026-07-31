@@ -57,11 +57,11 @@ export const adminLoadVersion = createServerFn({ method: "POST" })
       .select("data")
       .eq("label", data.label)
       .maybeSingle();
-    return { data: (row?.data ?? null) as unknown };
+    return { data: (row?.data ?? null) as Record<string, unknown> | null };
   });
 
 export const adminSaveVersion = createServerFn({ method: "POST" })
-  .inputValidator((data: { label: "draft" | "published"; payload: unknown }) => data)
+  .inputValidator((data: { label: "draft" | "published"; payload: Record<string, unknown> }) => data)
   .handler(async ({ data }) => {
     await requireUnlocked();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
