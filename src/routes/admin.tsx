@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { loadExperience, saveExperience } from "@/lib/experience-store";
-import { DEFAULT_EXPERIENCE, type Experience, type Scene } from "@/data/experience";
+import {
+  adminLogin,
+  adminLogout,
+  adminStatus,
+  adminLoadVersion,
+  adminSaveVersion,
+  adminStats,
+  adminCreateUpload,
+  adminPublicUrl,
+} from "@/lib/admin.functions";
+import { DEFAULT_EXPERIENCE, normalizeExperience, type Experience, type Scene } from "@/data/experience";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -17,40 +26,25 @@ export const Route = createFileRoute("/admin")({
 
 type Stats = { visits: number; begins: number; completes: number; yes: number; no: number };
 
+/** Uploads a file to private storage and returns a long-lived signed URL. */
+async function uploadMedia(file: File): Promise<string> {
+  const { path, token } = await adminCreateUpload({ data: { filename: file.name } });
+  const { error } = await supabase.storage.from("experience-media").uploadToSignedUrl(path, token, file);
+  if (error) throw new Error(error.message);
+  const { url } = await adminPublicUrl({ data: { path } });
+  return url;
+}
+
 function AdminPage() {
-  const [session, setSession] = useState<boolean | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(Boolean(s)));
-    supabase.auth.getUser().then(({ data }) => setSession(Boolean(data.user)));
-    return () => sub.subscription.unsubscribe();
+    adminStatus().then((s) => setUnlocked(s.unlocked)).catch(() => setUnlocked(false));
   }, []);
 
-  useEffect(() => {
-    if (!session) {
-      setIsAdmin(false);
-      return;
-    }
-    supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) return;
-      const { data: ok } = await supabase.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
-      setIsAdmin(Boolean(ok));
-    });
-  }, [session]);
-
-  if (session === null) return <div className="min-h-screen bg-background" />;
-  if (!session) return <AuthCard />;
-  if (!isAdmin)
-    return (
-      <Shell>
-        <p className="text-sm text-muted-foreground">This account does not have dashboard access.</p>
-        <button className="mt-4 text-xs tracking-widest text-foreground" onClick={() => supabase.auth.signOut()}>
-          SIGN OUT
-        </button>
-      </Shell>
-    );
-  return <Dashboard />;
+  if (unlocked === null) return <div className="min-h-screen bg-background" />;
+  if (!unlocked) return <PasscodeCard onUnlocked={() => setUnlocked(true)} />;
+  return <Dashboard onLocked={() => setUnlocked(false)} />;
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -61,10 +55,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AuthCard() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"in" | "up">("in");
+function PasscodeCard({ onUnlocked }: { onUnlocked: () => void }) {
+  const [passcode, setPasscode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -72,56 +64,43 @@ function AuthCard() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const fn =
-      mode === "in"
-        ? supabase.auth.signInWithPassword({ email, password })
-        : supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
-    const { error: err } = await fn;
-    if (err) setError(err.message);
+    try {
+      const { ok } = await adminLogin({ data: { passcode } });
+      if (ok) onUnlocked();
+      else setError("Incorrect passcode");
+    } catch {
+      setError("Something went wrong");
+    }
     setBusy(false);
   }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4">
-        <h1 className="font-display text-2xl">{mode === "in" ? "Sign in" : "Create the owner account"}</h1>
-        <input
-          className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm outline-none focus:border-ring"
-          type="email"
-          required
-          placeholder="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <h1 className="font-display text-2xl">Enter passcode</h1>
         <input
           className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm outline-none focus:border-ring"
           type="password"
           required
-          minLength={10}
-          placeholder="password (min 10 characters)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          autoFocus
+          placeholder="passcode"
+          value={passcode}
+          onChange={(e) => setPasscode(e.target.value)}
         />
         {error && <p className="text-xs text-destructive">{error}</p>}
         <button
           disabled={busy}
           className="w-full rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
         >
-          {mode === "in" ? "Sign in" : "Create account"}
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode(mode === "in" ? "up" : "in")}
-          className="w-full text-xs text-muted-foreground hover:text-foreground"
-        >
-          {mode === "in" ? "First time? Create the owner account" : "Already set up? Sign in"}
+          Enter
         </button>
       </form>
     </main>
   );
 }
 
-function Dashboard() {
+
+function Dashboard({ onLocked }: { onLocked: () => void }) {
   const [draft, setDraft] = useState<Experience | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [tab, setTab] = useState<"overview" | "scenes" | "text" | "media">("overview");
@@ -131,21 +110,10 @@ function Dashboard() {
   const firstLoad = useRef(true);
 
   useEffect(() => {
-    loadExperience("draft").then((d) => setDraft(d.scenes.length ? d : DEFAULT_EXPERIENCE));
-    supabase
-      .from("experience_events")
-      .select("type")
-      .then(({ data }) => {
-        const rows = data ?? [];
-        const count = (t: string) => rows.filter((r) => r.type === t).length;
-        setStats({
-          visits: count("visit"),
-          begins: count("begin"),
-          completes: count("complete"),
-          yes: count("yes"),
-          no: count("no"),
-        });
-      });
+    adminLoadVersion({ data: { label: "draft" } })
+      .then(({ json }) => setDraft(json ? normalizeExperience(JSON.parse(json)) : DEFAULT_EXPERIENCE))
+      .catch(() => setDraft(DEFAULT_EXPERIENCE));
+    adminStats().then(setStats).catch(() => undefined);
   }, []);
 
   // Auto-save draft — no save button.
@@ -157,9 +125,9 @@ function Dashboard() {
     }
     setStatus("Saving…");
     const id = setTimeout(() => {
-      saveExperience("draft", draft)
+      adminSaveVersion({ data: { label: "draft", json: JSON.stringify(draft) } })
         .then(() => setStatus("Draft saved"))
-        .catch((e) => setStatus(e.message));
+        .catch((e: Error) => setStatus(e.message));
     }, 900);
     return () => clearTimeout(id);
   }, [draft]);
@@ -182,17 +150,18 @@ function Dashboard() {
           </a>
           <button
             onClick={() =>
-              saveExperience("published", draft)
+              adminSaveVersion({ data: { label: "published", json: JSON.stringify(draft) } })
                 .then(() => setStatus("Published"))
-                .catch((e) => setStatus(e.message))
+                .catch((e: Error) => setStatus(e.message))
             }
             className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
           >
             PUBLISH
           </button>
-          <button onClick={() => supabase.auth.signOut()} className="hover:text-foreground">
-            SIGN OUT
+          <button onClick={() => adminLogout().then(onLocked)} className="hover:text-foreground">
+            LOCK
           </button>
+
         </div>
       </header>
 
@@ -327,6 +296,15 @@ function Dashboard() {
                     })
                   }
                 />
+                <UploadButton
+                  label="Upload scene media"
+                  accept="image/*,video/*"
+                  onDone={(url) =>
+                    patchScene(scene.id, {
+                      media: { type: /\.(mp4|webm|mov)/i.test(url) ? "video" : "image", url },
+                    })
+                  }
+                />
               </div>
             )}
           </div>
@@ -415,6 +393,11 @@ function Dashboard() {
               value={draft.settings.music.url}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, music: { ...d.settings.music, url: v } } }))}
             />
+            <UploadButton
+              label="Upload music (mp3)"
+              accept="audio/*"
+              onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, music: { ...d.settings.music, url } } }))}
+            />
             <Field
               label="Music volume (0–1)"
               value={String(draft.settings.music.volume)}
@@ -430,6 +413,11 @@ function Dashboard() {
               value={draft.settings.yes.videoUrl}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: v } } }))}
             />
+            <UploadButton
+              label="Upload proposal video"
+              accept="video/*"
+              onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: url } } }))}
+            />
           </div>
           <div className="space-y-4">
             <h2 className="font-display text-xl">Timing</h2>
@@ -443,16 +431,6 @@ function Dashboard() {
               value={String(draft.settings.yes.pauseMs)}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, pauseMs: Number(v) || 0 } } }))}
             />
-            <label className="flex items-center gap-3 text-sm text-muted-foreground">
-              <input
-                type="checkbox"
-                checked={draft.settings.timing.firstRunDelays}
-                onChange={(e) =>
-                  update((d) => ({ ...d, settings: { ...d.settings, timing: { ...d.settings.timing, firstRunDelays: e.target.checked } } }))
-                }
-              />
-              Enable first-run scene delays
-            </label>
           </div>
         </div>
       )}
@@ -469,6 +447,36 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-ring"
       />
+    </label>
+  );
+}
+
+function UploadButton({ label, accept, onDone }: { label: string; accept: string; onDone: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs tracking-widest text-muted-foreground">{label.toUpperCase()}</span>
+      <input
+        type="file"
+        accept={accept}
+        disabled={busy}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setBusy(true);
+          setError("");
+          try {
+            onDone(await uploadMedia(file));
+          } catch (err) {
+            setError(err instanceof Error ? err.message : "Upload failed");
+          }
+          setBusy(false);
+        }}
+        className="w-full text-xs text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-card file:px-3 file:py-1.5 file:text-xs file:text-foreground"
+      />
+      {busy && <p className="mt-1 text-xs text-muted-foreground">Uploading…</p>}
+      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </label>
   );
 }

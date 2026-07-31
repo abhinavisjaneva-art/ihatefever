@@ -35,34 +35,17 @@ function ExperiencePage() {
 
   const [phase, setPhase] = useState<Phase>("opening");
   const [index, setIndex] = useState(0);
-  const [locked, setLocked] = useState(false);
-  const [freeMode, setFreeMode] = useState(false);
-
   useEffect(() => {
-    setFreeMode(typeof window !== "undefined" && localStorage.getItem("exp_completed") === "1");
     void track("visit");
   }, []);
 
   const scenes = useMemo(() => (data?.scenes ?? []).filter((s) => !s.hidden), [data]);
   const settings = data?.settings;
   const fadeMs = settings?.timing.fadeMs ?? 300;
-  const delaysOn = Boolean(settings?.timing.firstRunDelays) && !freeMode;
   const scene = scenes[index];
 
-  // First-run pacing: the forward control stays disabled until the scene's timer ends.
-  useEffect(() => {
-    if (phase !== "scenes" || !scene) return undefined;
-    if (!delaysOn) {
-      setLocked(false);
-      return undefined;
-    }
-    setLocked(true);
-    const id = setTimeout(() => setLocked(false), scene.delayMs);
-    return () => clearTimeout(id);
-  }, [phase, index, scene, delaysOn]);
-
   const next = useCallback(() => {
-    if (phase !== "scenes" || locked) return;
+    if (phase !== "scenes") return;
     setIndex((i) => {
       if (i >= scenes.length - 1) {
         setPhase("proposal");
@@ -70,7 +53,7 @@ function ExperiencePage() {
       }
       return i + 1;
     });
-  }, [phase, locked, scenes.length]);
+  }, [phase, scenes.length]);
 
   const prev = useCallback(() => {
     if (phase !== "scenes") return;
@@ -120,6 +103,7 @@ function ExperiencePage() {
         loop={settings.music.loop}
         fadeInMs={settings.music.fadeInMs}
         playing={phase !== "opening"}
+        visible={!cursorHidden && phase !== "opening"}
       />
 
       <AnimatePresence mode="wait">
@@ -158,6 +142,7 @@ function ExperiencePage() {
             key="proposal"
             settings={settings}
             fadeMs={fadeMs}
+            scene={scenes[scenes.length - 1]}
             onNo={(stage) => void track("no", { stage })}
             onYes={() => {
               void track("yes");
@@ -172,7 +157,6 @@ function ExperiencePage() {
             settings={settings}
             onFinished={() => {
               localStorage.setItem("exp_completed", "1");
-              setFreeMode(true);
               void track("complete");
               setPhase("ending");
             }}
@@ -201,19 +185,18 @@ function ExperiencePage() {
             onClick={prev}
             disabled={index === 0}
             aria-label="Previous"
-            className="fixed bottom-8 left-10 text-lg text-muted-foreground/60 transition-opacity hover:text-foreground disabled:opacity-20"
+            className="fixed bottom-8 left-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-black text-3xl text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-110 disabled:opacity-25"
           >
             ←
           </button>
           <button
             onClick={next}
-            disabled={locked}
             aria-label="Next"
-            className="fixed bottom-8 right-10 text-lg text-muted-foreground/60 transition-opacity hover:text-foreground disabled:opacity-20"
+            className="fixed bottom-8 right-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-black text-3xl text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-110"
           >
             →
           </button>
-          <span className="fixed bottom-9 left-1/2 -translate-x-1/2 text-[0.7rem] tracking-[0.25em] text-muted-foreground/40">
+          <span className="fixed bottom-24 left-1/2 -translate-x-1/2 text-[0.7rem] tracking-[0.25em] text-muted-foreground/40">
             {index + 1} / {scenes.length}
           </span>
         </>

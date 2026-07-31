@@ -164,3 +164,8 @@
   font-family: var(--font-display);
   font-weight: 400;
 }
+
+@keyframes wave-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-80px); }
+}

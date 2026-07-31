@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import type { Settings } from "@/data/experience";
+import type { Scene, Settings } from "@/data/experience";
+import { SceneStage } from "./SceneStage";
 
 export function Proposal({
   settings,
   fadeMs,
+  scene,
   onYes,
   onNo,
 }: {
   settings: Settings;
   fadeMs: number;
+  scene?: Scene | undefined;
   onYes: () => void;
   onNo: (stage: number) => void;
 }) {
@@ -20,6 +23,23 @@ export function Proposal({
     noScale: 1,
     yesScale: 1,
   };
+  const message = current.message || settings.proposal.question;
+
+  // The slide itself carries the question — swap its text with the live stage line.
+  const elements = useMemo(() => {
+    if (!scene?.elements?.length) return null;
+    return scene.elements.map((el) => {
+      if (el.kind !== "text" || !el.paragraphs?.length) return el;
+      const p = el.paragraphs[0]!;
+      const run = p.runs[0];
+      return {
+        ...el,
+        paragraphs: [{ ...p, runs: [{ text: message, sz: run?.sz ?? 54, color: run?.color ?? "#FF66C4", bold: run?.bold ?? true }] }],
+      };
+    });
+  }, [scene, message]);
+
+  const noScale = Math.max(0.1, current.noScale);
 
   return (
     <motion.section
@@ -27,47 +47,54 @@ export function Proposal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: fadeMs / 1000 }}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-16 px-24"
+      className="absolute inset-0"
+      style={{ background: scene?.bg ?? "#000000" }}
     >
-      <motion.h2
-        key={current.message}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-        className="max-w-4xl text-center font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.05] tracking-tight text-foreground"
-      >
-        {current.message || settings.proposal.question}
-      </motion.h2>
+      {elements ? (
+        <SceneStage elements={elements} bg={scene?.bg ?? "#000000"} sceneId={`${scene?.id ?? "proposal"}-${stage}`} />
+      ) : (
+        <div className="absolute inset-0 flex items-start justify-center pt-[22vh] px-24">
+          <motion.h2
+            key={message}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="max-w-4xl text-center font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.05] tracking-tight text-foreground"
+          >
+            {message}
+          </motion.h2>
+        </div>
+      )}
 
-      <div className="flex items-center justify-center gap-16">
+      <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] flex items-center justify-center gap-14">
         <motion.button
           animate={{ scale: current.yesScale }}
           whileHover={{ scale: current.yesScale * 1.06 }}
           whileTap={{ scale: current.yesScale * 0.97 }}
           transition={{ type: "spring", stiffness: 160, damping: 18 }}
           onClick={onYes}
-          className="rounded-full border-2 border-foreground/35 bg-foreground/[0.08] px-20 py-8 text-3xl font-medium tracking-[0.35em] text-foreground shadow-[0_0_60px_-20px_currentColor] transition-colors hover:bg-foreground/[0.16]"
+          className="pointer-events-auto rounded-full bg-[#FF66C4] px-16 py-6 text-2xl font-semibold tracking-[0.3em] text-white shadow-[0_18px_60px_-18px_rgba(0,0,0,0.55)]"
         >
           {settings.proposal.yesLabel}
         </motion.button>
         <motion.button
-          animate={{ scale: Math.max(0.08, current.noScale) }}
-          whileHover={{ scale: Math.max(0.08, current.noScale) * 1.04 }}
-          whileTap={{ scale: Math.max(0.08, current.noScale) * 0.94 }}
+          animate={{ scale: noScale }}
+          whileHover={{ scale: noScale * 1.04 }}
+          whileTap={{ scale: noScale * 0.94 }}
           transition={{ type: "spring", stiffness: 160, damping: 18 }}
           onClick={() => {
             onNo(stage + 1);
             setStage((s) => Math.min(s + 1, stages.length - 1));
           }}
-          className="rounded-full border-2 border-border px-20 py-8 text-3xl font-medium tracking-[0.35em] text-muted-foreground transition-colors hover:text-foreground"
+          className="pointer-events-auto rounded-full border-2 border-black/40 bg-white/70 px-16 py-6 text-2xl font-semibold tracking-[0.3em] text-black/70"
         >
           {settings.proposal.noLabel}
         </motion.button>
       </div>
-
     </motion.section>
   );
 }
+
 
 export function YesSequence({
   settings,
