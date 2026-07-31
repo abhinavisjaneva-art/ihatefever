@@ -1,4 +1,6 @@
 import sceneSeed from "./scenes.seed.json";
+import irisAsset from "@/assets/iris.mp3.asset.json";
+
 
 export type SceneMedia = { type: "image" | "video"; url: string };
 
