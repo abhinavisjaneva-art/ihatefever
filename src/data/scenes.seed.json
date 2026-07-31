@@ -1,0 +1,813 @@
+[
+ {
+  "id": "s1",
+  "title": "Hey!!",
+  "lines": [
+   "Hey!!"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/f777b431-017d-44b3-b881-ede4d10ca49c/image1.png"
+  },
+  "delayMs": 2000,
+  "hidden": false
+ },
+ {
+  "id": "s2",
+  "title": "Did i ever told you my intentions toward",
+  "lines": [
+   "Did i ever told you my intentions towards you ?"
+  ],
+  "media": null,
+  "delayMs": 5000,
+  "hidden": false
+ },
+ {
+  "id": "s3",
+  "title": "You probably now",
+  "lines": [
+   "You probably now",
+   "(kaash na ho)"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/880f585e-16ea-4bb3-9c51-23e6e69b7238/image7.png"
+  },
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s4",
+  "title": "Chill",
+  "lines": [
+   "Chill"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/e1aac79a-581b-4b96-b08f-3b63a0014b21/image8.png"
+  },
+  "delayMs": 2000,
+  "hidden": false
+ },
+ {
+  "id": "s5",
+  "title": "Coming back to point",
+  "lines": [
+   "Coming back to point"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s6",
+  "title": "these are the things i want to do with y",
+  "lines": [
+   "these are the things i want to do with you"
+  ],
+  "media": null,
+  "delayMs": 5000,
+  "hidden": false
+ },
+ {
+  "id": "s7",
+  "title": "i want to",
+  "lines": [
+   "i want to",
+   "GO PLACES",
+   "with you"
+  ],
+  "media": {
+   "type": "video",
+   "url": "/__l5e/assets-v1/0b1b1bc2-af72-4f0a-8434-a729cc62d3a8/VAHQ-iwRWYE.mp4"
+  },
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s8",
+  "title": "like",
+  "lines": [
+   "like",
+   "EVERY",
+   "fuc**ng",
+   "PLACE"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s9",
+  "title": "i want to",
+  "lines": [
+   "i want to",
+   "READ BOOKS",
+   "with you"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/849ebc11-eaea-4d80-950c-1da4ed7bd6ad/image10.jpeg"
+  },
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s10",
+  "title": "i want to",
+  "lines": [
+   "i want to",
+   "WATCH MOVIES",
+   "with you"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/f44e943f-72e3-4f43-808c-24b719c1be92/image11.jpeg"
+  },
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s11",
+  "title": "i want to",
+  "lines": [
+   "i want to",
+   "DANCE IN RAIN",
+   "with you"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/8e3bfba5-de0f-4ca1-8d5f-79ac170d1ede/image12.jpeg"
+  },
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s12",
+  "title": "And",
+  "lines": [
+   "And",
+   "few things more"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s13",
+  "title": "I want to",
+  "lines": [
+   "I want to",
+   "sing at the top of my lungs",
+   "with you",
+   "I want to",
+   "hitchhike to places",
+   "with you",
+   "I want to",
+   "late-night drives",
+   "with you",
+   "I want to",
+   "watch sunsets",
+   "with you",
+   "I want to",
+   "Earn billions",
+   "with you",
+   "I want to",
+   "listen to music on earphones",
+   "with you",
+   "I want to",
+   "Eat golgappe",
+   "with you"
+  ],
+  "media": null,
+  "delayMs": 7000,
+  "hidden": false
+ },
+ {
+  "id": "s14",
+  "title": "wait a min let me explain",
+  "lines": [
+   "wait a min let me explain"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s15",
+  "title": "At first i thought it may be a random af",
+  "lines": [
+   "At first i thought it may be a random affection with",
+   "you as we were continuously in connection"
+  ],
+  "media": null,
+  "delayMs": 7000,
+  "hidden": false
+ },
+ {
+  "id": "s16",
+  "title": "and it was disturbing me as i was contin",
+  "lines": [
+   "and it was disturbing me as i was continuously thinking",
+   "about you"
+  ],
+  "media": null,
+  "delayMs": 5760,
+  "hidden": false
+ },
+ {
+  "id": "s17",
+  "title": "So I started keeping my distance because",
+  "lines": [
+   "So I started keeping my distance because I thought maybe it'd help me think about you less... and maybe, eventually, my feelings would fade."
+  ],
+  "media": null,
+  "delayMs": 7000,
+  "hidden": false
+ },
+ {
+  "id": "s18",
+  "title": "As you can see i was not calling you",
+  "lines": [
+   "As you can see i was not calling you"
+  ],
+  "media": null,
+  "delayMs": 4620,
+  "hidden": false
+ },
+ {
+  "id": "s19",
+  "title": "Opposite to it , it started more",
+  "lines": [
+   "Opposite to it , it started more"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s20",
+  "title": "so i decided to do this kyuki sayad mai ",
+  "lines": [
+   "so i decided to do this kyuki sayad mai properly ye",
+   "kabhi bol na paaun"
+  ],
+  "media": null,
+  "delayMs": 6900,
+  "hidden": false
+ },
+ {
+  "id": "s21",
+  "title": "Okay",
+  "lines": [
+   "Okay"
+  ],
+  "media": null,
+  "delayMs": 2000,
+  "hidden": false
+ },
+ {
+  "id": "s22",
+  "title": "why like all of a sudden",
+  "lines": [
+   "why like all of a sudden"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s23",
+  "title": "Actually it is not",
+  "lines": [
+   "Actually it is not"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s24",
+  "title": "I do not know when it started",
+  "lines": [
+   "I do not know when it started"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s25",
+  "title": "but i do know when it peaked",
+  "lines": [
+   "but i do know when it peaked"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s26",
+  "title": "here",
+  "lines": [
+   "here"
+  ],
+  "media": {
+   "type": "video",
+   "url": "/__l5e/assets-v1/9e8af3ef-fa03-4e1d-b7fb-2947dae0d709/VAHQ_GDq_Nc.mp4"
+  },
+  "delayMs": 2000,
+  "hidden": false
+ },
+ {
+  "id": "s27",
+  "title": "Why you?",
+  "lines": [
+   "Why you?",
+   "(you will also know how it started)"
+  ],
+  "media": null,
+  "delayMs": 4620,
+  "hidden": false
+ },
+ {
+  "id": "s28",
+  "title": "Because you have that aesthetic sense in",
+  "lines": [
+   "Because you have that aesthetic sense in you"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s29",
+  "title": "ik sense nhi bna rha hun",
+  "lines": [
+   "ik sense nhi bna rha hun"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s30",
+  "title": "but like jaise dekho",
+  "lines": [
+   "but like jaise dekho"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s31",
+  "title": "you do art , singing , read , write and ",
+  "lines": [
+   "you do art , singing , read , write and you",
+   "even play ukelele"
+  ],
+  "media": null,
+  "delayMs": 6520,
+  "hidden": false
+ },
+ {
+  "id": "s32",
+  "title": "your ability to stay",
+  "lines": [
+   "your ability to stay",
+   "calm and",
+   "composed"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s33",
+  "title": "you also study",
+  "lines": [
+   "you also study"
+  ],
+  "media": null,
+  "delayMs": 2340,
+  "hidden": false
+ },
+ {
+  "id": "s34",
+  "title": "so mere liye aisa",
+  "lines": [
+   "so mere liye aisa",
+   "rehta hai ki",
+   "mere partner ka",
+   "ek badhiya",
+   "si personality ho"
+  ],
+  "media": null,
+  "delayMs": 6900,
+  "hidden": false
+ },
+ {
+  "id": "s35",
+  "title": "so as i got to know over time i was more",
+  "lines": [
+   "so as i got to know over time i was more and more",
+   "impressed with you"
+  ],
+  "media": null,
+  "delayMs": 7000,
+  "hidden": false
+ },
+ {
+  "id": "s36",
+  "title": "like even without meeting you in person",
+  "lines": [
+   "like even without meeting you in person",
+   "i enjoy so much with you"
+  ],
+  "media": null,
+  "delayMs": 6140,
+  "hidden": false
+ },
+ {
+  "id": "s37",
+  "title": "i may not be making sense",
+  "lines": [
+   "i may not be making sense",
+   "right now"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s38",
+  "title": "yaar dekho aisa hai",
+  "lines": [
+   "yaar dekho aisa hai"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s39",
+  "title": "this is my first time proposing someone",
+  "lines": [
+   "this is my first time proposing someone"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s40",
+  "title": "toh abhi mere liye ye likhna bhi",
+  "lines": [
+   "toh abhi mere liye ye likhna bhi",
+   "thoda muskil hai"
+  ],
+  "media": null,
+  "delayMs": 5000,
+  "hidden": false
+ },
+ {
+  "id": "s41",
+  "title": "but you just know ki..........",
+  "lines": [
+   "but you just know ki.........."
+  ],
+  "media": null,
+  "delayMs": 3100,
+  "hidden": false
+ },
+ {
+  "id": "s42",
+  "title": "ab tak toh samaj hi gayi ho",
+  "lines": [
+   "ab tak toh samaj hi gayi ho"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s43",
+  "title": "i have started",
+  "lines": [
+   "i have started",
+   "liking you"
+  ],
+  "media": null,
+  "delayMs": 3100,
+  "hidden": false
+ },
+ {
+  "id": "s44",
+  "title": "my biggest concern",
+  "lines": [
+   "my biggest concern"
+  ],
+  "media": null,
+  "delayMs": 2340,
+  "hidden": false
+ },
+ {
+  "id": "s45",
+  "title": "what if you do not share the same",
+  "lines": [
+   "what if you do not share the same",
+   "mutual emotion"
+  ],
+  "media": null,
+  "delayMs": 5000,
+  "hidden": false
+ },
+ {
+  "id": "s46",
+  "title": "that could be a thing",
+  "lines": [
+   "that could be a thing"
+  ],
+  "media": null,
+  "delayMs": 3100,
+  "hidden": false
+ },
+ {
+  "id": "s47",
+  "title": "and i honestly can’t blame you for that",
+  "lines": [
+   "and i honestly can’t blame you for that"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s48",
+  "title": "but just know",
+  "lines": [
+   "but just know"
+  ],
+  "media": null,
+  "delayMs": 2340,
+  "hidden": false
+ },
+ {
+  "id": "s49",
+  "title": "i am the funniest and happiest when i ta",
+  "lines": [
+   "i am the funniest and happiest when i talk to you"
+  ],
+  "media": null,
+  "delayMs": 5380,
+  "hidden": false
+ },
+ {
+  "id": "s50",
+  "title": "Now this could fuck our almost goated fr",
+  "lines": [
+   "Now this could fuck our almost goated friendship"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s51",
+  "title": "but",
+  "lines": [
+   "but"
+  ],
+  "media": null,
+  "delayMs": 2000,
+  "hidden": false
+ },
+ {
+  "id": "s52",
+  "title": "whatever your response be",
+  "lines": [
+   "whatever your response be"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s53",
+  "title": "i will be chill that you will know",
+  "lines": [
+   "i will be chill that you will know",
+   "that how i feel about you"
+  ],
+  "media": null,
+  "delayMs": 6520,
+  "hidden": false
+ },
+ {
+  "id": "s54",
+  "title": "i will just say",
+  "lines": [
+   "i will just say"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s55",
+  "title": "it totally your choice shraddha to go in",
+  "lines": [
+   "it totally your choice shraddha to go into this"
+  ],
+  "media": null,
+  "delayMs": 4620,
+  "hidden": false
+ },
+ {
+  "id": "s56",
+  "title": "i know you had some worst experience",
+  "lines": [
+   "i know you had some worst experience"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s57",
+  "title": "your immidate resentment is very logical",
+  "lines": [
+   "your immidate resentment is very logical"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s58",
+  "title": "i will just say think through it",
+  "lines": [
+   "i will just say think through it"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s59",
+  "title": "take your time",
+  "lines": [
+   "take your time"
+  ],
+  "media": null,
+  "delayMs": 2340,
+  "hidden": false
+ },
+ {
+  "id": "s60",
+  "title": "Sit with it",
+  "lines": [
+   "Sit with it"
+  ],
+  "media": null,
+  "delayMs": 2340,
+  "hidden": false
+ },
+ {
+  "id": "s61",
+  "title": "I would surely get devastated with the N",
+  "lines": [
+   "I would surely get devastated with the NO"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s62",
+  "title": "but if you say YES",
+  "lines": [
+   "but if you say YES"
+  ],
+  "media": null,
+  "delayMs": 3100,
+  "hidden": false
+ },
+ {
+  "id": "s63",
+  "title": "I will make this the best yes of your li",
+  "lines": [
+   "I will make this the best yes of your life"
+  ],
+  "media": null,
+  "delayMs": 5000,
+  "hidden": false
+ },
+ {
+  "id": "s64",
+  "title": "yaar ab tumse kya hi filter rakhun",
+  "lines": [
+   "yaar ab tumse kya hi filter rakhun"
+  ],
+  "media": null,
+  "delayMs": 3860,
+  "hidden": false
+ },
+ {
+  "id": "s65",
+  "title": "meri itni gaand idhar 2 3 saal me kabhi",
+  "lines": [
+   "meri itni gaand idhar 2 3 saal me kabhi",
+   "nahi fati hai"
+  ],
+  "media": null,
+  "delayMs": 5760,
+  "hidden": false
+ },
+ {
+  "id": "s66",
+  "title": "this can probalby be my last msg to you",
+  "lines": [
+   "this can probalby be my last msg to you"
+  ],
+  "media": null,
+  "delayMs": 4620,
+  "hidden": false
+ },
+ {
+  "id": "s67",
+  "title": "but i am damn sure ki tu aisa toh nahi k",
+  "lines": [
+   "but i am damn sure ki tu aisa toh nahi karegi"
+  ],
+  "media": null,
+  "delayMs": 5380,
+  "hidden": false
+ },
+ {
+  "id": "s68",
+  "title": "chalo ab kaafi likh diya hai",
+  "lines": [
+   "chalo ab kaafi likh diya hai"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s69",
+  "title": "just few last slides",
+  "lines": [
+   "just few last slides"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ },
+ {
+  "id": "s70",
+  "title": "ye likhne me literally dar lag rha hai",
+  "lines": [
+   "ye likhne me literally dar lag rha hai"
+  ],
+  "media": null,
+  "delayMs": 4240,
+  "hidden": false
+ },
+ {
+  "id": "s71",
+  "title": "but koi naa let’s do it",
+  "lines": [
+   "but koi naa let’s do it"
+  ],
+  "media": null,
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s72",
+  "title": "Can i be your boyfriend ?",
+  "lines": [
+   "Can i be your boyfriend ?"
+  ],
+  "media": {
+   "type": "image",
+   "url": "/__l5e/assets-v1/effd3d97-15f0-424c-b256-ad3ae3fe59b3/image14.png"
+  },
+  "delayMs": 3480,
+  "hidden": false
+ },
+ {
+  "id": "s73",
+  "title": "please",
+  "lines": [
+   "please",
+   "haan",
+   "bolde yaar"
+  ],
+  "media": null,
+  "delayMs": 2720,
+  "hidden": false
+ }
+]
