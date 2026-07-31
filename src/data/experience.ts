@@ -2,6 +2,23 @@ import sceneSeed from "./scenes.seed.json";
 
 export type SceneMedia = { type: "image" | "video"; url: string };
 
+export type TextRunSpec = { text: string; sz: number; color: string; bold: boolean };
+export type ParagraphSpec = { align: string; lineHeightPt: number | null; runs: TextRunSpec[] };
+
+export type SceneElement = {
+  kind: "image" | "video" | "text" | "shape";
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot: number;
+  url?: string;
+  crop?: number[];
+  fill?: string;
+  anchor?: string;
+  paragraphs?: ParagraphSpec[];
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -9,6 +26,8 @@ export type Scene = {
   media: SceneMedia | null;
   delayMs: number;
   hidden: boolean;
+  bg?: string;
+  elements?: SceneElement[];
 };
 
 export type ProposalStage = { message: string; noScale: number; yesScale: number };
