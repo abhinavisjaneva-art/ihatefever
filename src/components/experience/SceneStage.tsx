@@ -20,7 +20,7 @@ function useStageScale() {
 }
 
 function Media({ el, replayKey }: { el: SceneElement; replayKey: string }) {
-  const [l, t, r, b] = el.crop ?? [0, 0, 0, 0];
+  const [l = 0, t = 0, r = 0, b = 0] = el.crop ?? [];
   const inner = {
     position: "absolute" as const,
     left: `${l}%`,
