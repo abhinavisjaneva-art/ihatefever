@@ -116,6 +116,8 @@ export function normalizeExperience(data: unknown): Experience {
       delayMs: Number.isFinite(scene.delayMs) ? scene.delayMs : 3000,
       hidden: Boolean(scene.hidden),
       media: scene.media ?? null,
+      bg: scene.bg ?? "#000000",
+      elements: Array.isArray(scene.elements) ? scene.elements : [],
     })),
     settings: {
       ...DEFAULT_SETTINGS,
