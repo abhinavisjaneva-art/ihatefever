@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { loadExperience, saveExperience } from "@/lib/experience-store";
-import { DEFAULT_EXPERIENCE, type Experience, type Scene } from "@/data/experience";
+import {
+  adminLogin,
+  adminLogout,
+  adminStatus,
+  adminLoadVersion,
+  adminSaveVersion,
+  adminStats,
+  adminCreateUpload,
+  adminPublicUrl,
+} from "@/lib/admin.functions";
+import { DEFAULT_EXPERIENCE, normalizeExperience, type Experience, type Scene } from "@/data/experience";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -17,40 +26,25 @@ export const Route = createFileRoute("/admin")({
 
 type Stats = { visits: number; begins: number; completes: number; yes: number; no: number };
 
+/** Uploads a file to private storage and returns a long-lived signed URL. */
+async function uploadMedia(file: File): Promise<string> {
+  const { path, token } = await adminCreateUpload({ data: { filename: file.name } });
+  const { error } = await supabase.storage.from("experience-media").uploadToSignedUrl(path, token, file);
+  if (error) throw new Error(error.message);
+  const { url } = await adminPublicUrl({ data: { path } });
+  return url;
+}
+
 function AdminPage() {
-  const [session, setSession] = useState<boolean | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [unlocked, setUnlocked] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(Boolean(s)));
-    supabase.auth.getUser().then(({ data }) => setSession(Boolean(data.user)));
-    return () => sub.subscription.unsubscribe();
+    adminStatus().then((s) => setUnlocked(s.unlocked)).catch(() => setUnlocked(false));
   }, []);
 
-  useEffect(() => {
-    if (!session) {
-      setIsAdmin(false);
-      return;
-    }
-    supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) return;
-      const { data: ok } = await supabase.rpc("has_role", { _user_id: data.user.id, _role: "admin" });
-      setIsAdmin(Boolean(ok));
-    });
-  }, [session]);
-
-  if (session === null) return <div className="min-h-screen bg-background" />;
-  if (!session) return <AuthCard />;
-  if (!isAdmin)
-    return (
-      <Shell>
-        <p className="text-sm text-muted-foreground">This account does not have dashboard access.</p>
-        <button className="mt-4 text-xs tracking-widest text-foreground" onClick={() => supabase.auth.signOut()}>
-          SIGN OUT
-        </button>
-      </Shell>
-    );
-  return <Dashboard />;
+  if (unlocked === null) return <div className="min-h-screen bg-background" />;
+  if (!unlocked) return <PasscodeCard onUnlocked={() => setUnlocked(true)} />;
+  return <Dashboard onLocked={() => setUnlocked(false)} />;
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -61,10 +55,8 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function AuthCard() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [mode, setMode] = useState<"in" | "up">("in");
+function PasscodeCard({ onUnlocked }: { onUnlocked: () => void }) {
+  const [passcode, setPasscode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -72,54 +64,41 @@ function AuthCard() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const fn =
-      mode === "in"
-        ? supabase.auth.signInWithPassword({ email, password })
-        : supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
-    const { error: err } = await fn;
-    if (err) setError(err.message);
+    try {
+      const { ok } = await adminLogin({ data: { passcode } });
+      if (ok) onUnlocked();
+      else setError("Incorrect passcode");
+    } catch {
+      setError("Something went wrong");
+    }
     setBusy(false);
   }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4">
-        <h1 className="font-display text-2xl">{mode === "in" ? "Sign in" : "Create the owner account"}</h1>
-        <input
-          className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm outline-none focus:border-ring"
-          type="email"
-          required
-          placeholder="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+        <h1 className="font-display text-2xl">Enter passcode</h1>
         <input
           className="w-full rounded-md border border-border bg-card px-3 py-2 text-sm outline-none focus:border-ring"
           type="password"
           required
-          minLength={10}
-          placeholder="password (min 10 characters)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          autoFocus
+          placeholder="passcode"
+          value={passcode}
+          onChange={(e) => setPasscode(e.target.value)}
         />
         {error && <p className="text-xs text-destructive">{error}</p>}
         <button
           disabled={busy}
           className="w-full rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground disabled:opacity-50"
         >
-          {mode === "in" ? "Sign in" : "Create account"}
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode(mode === "in" ? "up" : "in")}
-          className="w-full text-xs text-muted-foreground hover:text-foreground"
-        >
-          {mode === "in" ? "First time? Create the owner account" : "Already set up? Sign in"}
+          Enter
         </button>
       </form>
     </main>
   );
 }
+
 
 function Dashboard() {
   const [draft, setDraft] = useState<Experience | null>(null);
