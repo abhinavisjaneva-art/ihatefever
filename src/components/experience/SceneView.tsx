@@ -1,10 +1,26 @@
 import { motion } from "motion/react";
 import type { Scene } from "@/data/experience";
+import { SceneStage } from "./SceneStage";
 
 /** Renders one recreated slide. Media is keyed by scene id so GIFs replay on revisit. */
 export function SceneView({ scene, fadeMs }: { scene: Scene; fadeMs: number }) {
   const [first, ...rest] = scene.lines;
   const hasMedia = Boolean(scene.media);
+
+  if (scene.elements && scene.elements.length > 0) {
+    return (
+      <motion.section
+        key={scene.id}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: fadeMs / 1000, ease: "easeInOut" }}
+        className="absolute inset-0"
+      >
+        <SceneStage elements={scene.elements} bg={scene.bg ?? "#000000"} sceneId={scene.id} />
+      </motion.section>
+    );
+  }
 
   return (
     <motion.section
@@ -22,6 +38,7 @@ export function SceneView({ scene, fadeMs }: { scene: Scene; fadeMs: number }) {
             : "w-full max-w-4xl text-center"
         }
       >
+
         <div className={hasMedia ? "text-left" : ""}>
           {first ? (
             <h2 className="font-display text-[clamp(2.2rem,4.2vw,4rem)] leading-[1.08] tracking-tight text-foreground">
