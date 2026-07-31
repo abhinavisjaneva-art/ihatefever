@@ -296,6 +296,15 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
                     })
                   }
                 />
+                <UploadButton
+                  label="Upload scene media"
+                  accept="image/*,video/*"
+                  onDone={(url) =>
+                    patchScene(scene.id, {
+                      media: { type: /\.(mp4|webm|mov)/i.test(url) ? "video" : "image", url },
+                    })
+                  }
+                />
               </div>
             )}
           </div>
@@ -384,6 +393,11 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               value={draft.settings.music.url}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, music: { ...d.settings.music, url: v } } }))}
             />
+            <UploadButton
+              label="Upload music (mp3)"
+              accept="audio/*"
+              onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, music: { ...d.settings.music, url } } }))}
+            />
             <Field
               label="Music volume (0–1)"
               value={String(draft.settings.music.volume)}
@@ -399,6 +413,11 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               value={draft.settings.yes.videoUrl}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: v } } }))}
             />
+            <UploadButton
+              label="Upload proposal video"
+              accept="video/*"
+              onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: url } } }))}
+            />
           </div>
           <div className="space-y-4">
             <h2 className="font-display text-xl">Timing</h2>
@@ -412,16 +431,6 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               value={String(draft.settings.yes.pauseMs)}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, pauseMs: Number(v) || 0 } } }))}
             />
-            <label className="flex items-center gap-3 text-sm text-muted-foreground">
-              <input
-                type="checkbox"
-                checked={draft.settings.timing.firstRunDelays}
-                onChange={(e) =>
-                  update((d) => ({ ...d, settings: { ...d.settings, timing: { ...d.settings.timing, firstRunDelays: e.target.checked } } }))
-                }
-              />
-              Enable first-run scene delays
-            </label>
           </div>
         </div>
       )}
@@ -438,6 +447,36 @@ function Field({ label, value, onChange }: { label: string; value: string; onCha
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none focus:border-ring"
       />
+    </label>
+  );
+}
+
+function UploadButton({ label, accept, onDone }: { label: string; accept: string; onDone: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs tracking-widest text-muted-foreground">{label.toUpperCase()}</span>
+      <input
+        type="file"
+        accept={accept}
+        disabled={busy}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setBusy(true);
+          setError("");
+          try {
+            onDone(await uploadMedia(file));
+          } catch (err) {
+            setError(err instanceof Error ? err.message : "Upload failed");
+          }
+          setBusy(false);
+        }}
+        className="w-full text-xs text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-card file:px-3 file:py-1.5 file:text-xs file:text-foreground"
+      />
+      {busy && <p className="mt-1 text-xs text-muted-foreground">Uploading…</p>}
+      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
     </label>
   );
 }
