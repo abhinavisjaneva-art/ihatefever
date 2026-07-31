@@ -11,7 +11,7 @@
   },
   "delayMs": 2000,
   "hidden": false,
-  "bg": "#000000",
+  "bg": "#FFFFFF",
   "elements": [
    {
     "kind": "image",
