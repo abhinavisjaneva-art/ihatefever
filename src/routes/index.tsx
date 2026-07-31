@@ -35,10 +35,7 @@ function ExperiencePage() {
 
   const [phase, setPhase] = useState<Phase>("opening");
   const [index, setIndex] = useState(0);
-  const [freeMode, setFreeMode] = useState(false);
-
   useEffect(() => {
-    setFreeMode(typeof window !== "undefined" && localStorage.getItem("exp_completed") === "1");
     void track("visit");
   }, []);
 
@@ -160,7 +157,6 @@ function ExperiencePage() {
             settings={settings}
             onFinished={() => {
               localStorage.setItem("exp_completed", "1");
-              setFreeMode(true);
               void track("complete");
               setPhase("ending");
             }}
