@@ -98,8 +98,8 @@ export const DEFAULT_SETTINGS: Settings = {
     videoUrl: "",
   },
   ending: { startAgainLabel: "Start Again", continueLabel: "Continue" },
-  music: { url: "", volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
-  timing: { fadeMs: 300, firstRunDelays: true, videoDelayMs: 600 },
+  music: { url: irisAsset.url, volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
+  timing: { fadeMs: 300, firstRunDelays: false, videoDelayMs: 600 },
 };
 
 export const DEFAULT_EXPERIENCE: Experience = {
