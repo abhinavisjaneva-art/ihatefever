@@ -10,7 +10,63 @@
    "url": "/__l5e/assets-v1/f777b431-017d-44b3-b881-ede4d10ca49c/image1.png"
   },
   "delayMs": 2000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FFFFFF",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 468.08,
+    "y": -132.59,
+    "w": 1438.95,
+    "h": 1125.76,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/f777b431-017d-44b3-b881-ede4d10ca49c/image1.png",
+    "crop": [
+     0.0,
+     -23.778,
+     0.0,
+     -23.778
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 120.17,
+    "y": 354.78,
+    "w": 1442.29,
+    "h": 238.78,
+    "rot": -6.74,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 192.3,
+      "runs": [
+       {
+        "text": "Hey!!",
+        "sz": 226.2,
+        "color": "#FF66C4",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "image",
+    "x": 0.0,
+    "y": 430.29,
+    "w": 468.08,
+    "h": 494.08,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/ead85957-3370-43b6-9f47-baa870e6aa2a/image2.png",
+    "crop": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
  },
  {
   "id": "s2",
@@ -20,13 +76,84 @@
   ],
   "media": null,
   "delayMs": 5000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 41.45,
+    "y": 532.37,
+    "w": 305.63,
+    "h": 312.29,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/5a97a980-49e2-4715-bef1-7e583dedeec3/image3.png",
+    "crop": [
+     0.0,
+     -10.143,
+     0.0,
+     -63.844
+    ]
+   },
+   {
+    "kind": "image",
+    "x": 42.82,
+    "y": 535.48,
+    "w": 185.88,
+    "h": 83.82,
+    "rot": -1.94,
+    "url": "/__l5e/assets-v1/7b9eb691-55c0-42b8-98b9-e7eefdfc30b2/image4.png",
+    "crop": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "image",
+    "x": 1215.41,
+    "y": 46.03,
+    "w": 326.48,
+    "h": 312.29,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/4f9a9edf-2b73-4784-9daf-a4a75b4dc496/image6.png",
+    "crop": [
+     0.0,
+     0.0,
+     0.0,
+     -4.783
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 194.31,
+    "y": 399.61,
+    "w": 1211.38,
+    "h": 90.15,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 83.0,
+      "runs": [
+       {
+        "text": "Did i ever told you my intentions towards you ?",
+        "sz": 59.3,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s3",
-  "title": "You probably now",
+  "title": "You probably now ",
   "lines": [
-   "You probably now",
+   "You probably now ",
    "(kaash na ho)"
   ],
   "media": {
@@ -34,7 +161,71 @@
    "url": "/__l5e/assets-v1/880f585e-16ea-4bb3-9c51-23e6e69b7238/image7.png"
   },
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 594.27,
+    "y": 193.48,
+    "w": 411.45,
+    "h": 349.07,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/880f585e-16ea-4bb3-9c51-23e6e69b7238/image7.png",
+    "crop": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 520.53,
+    "y": 544.96,
+    "w": 558.95,
+    "h": 101.14,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "You probably now ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 618.18,
+    "y": 637.76,
+    "w": 363.63,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 71.0,
+      "runs": [
+       {
+        "text": "(kaash na ho)",
+        "sz": 50.7,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s4",
@@ -47,7 +238,48 @@
    "url": "/__l5e/assets-v1/e1aac79a-581b-4b96-b08f-3b63a0014b21/image8.png"
   },
   "delayMs": 2000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 624.06,
+    "y": 280.78,
+    "w": 351.88,
+    "h": 338.44,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/e1aac79a-581b-4b96-b08f-3b63a0014b21/image8.png",
+    "crop": [
+     0.0,
+     -29.965,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 750.13,
+    "y": 606.72,
+    "w": 124.48,
+    "h": 102.86,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 96.9,
+      "runs": [
+       {
+        "text": "Chill",
+        "sz": 69.2,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s5",
@@ -57,7 +289,33 @@
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 522.16,
+    "y": 393.6,
+    "w": 610.58,
+    "h": 101.14,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "Coming back to point",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s6",
@@ -67,14 +325,42 @@
   ],
   "media": null,
   "delayMs": 5000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 186.44,
+    "y": 393.6,
+    "w": 1227.11,
+    "h": 101.14,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "these are the things i want to do with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s7",
   "title": "i want to",
   "lines": [
    "i want to",
+   " ",
    "GO PLACES",
+   " ",
    "with you"
   ],
   "media": {
@@ -82,65 +368,412 @@
    "url": "/__l5e/assets-v1/0b1b1bc2-af72-4f0a-8434-a729cc62d3a8/VAHQ-iwRWYE.mp4"
   },
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "video",
+    "x": 359.92,
+    "y": 90.0,
+    "w": 935.06,
+    "h": 720.0,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/0b1b1bc2-af72-4f0a-8434-a729cc62d3a8/VAHQ-iwRWYE.mp4",
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 367.34,
+    "y": 395.01,
+    "w": 920.22,
+    "h": 98.31,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 91.8,
+      "runs": [
+       {
+        "text": "i want to",
+        "sz": 65.5,
+        "color": "#FFFFFF",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 65.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "GO PLACES",
+        "sz": 65.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " ",
+        "sz": 65.5,
+        "color": "#FF66C4",
+        "bold": false
+       },
+       {
+        "text": "with you",
+        "sz": 65.5,
+        "color": "#FFFFFF",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s8",
-  "title": "like",
+  "title": "like ",
   "lines": [
-   "like",
-   "EVERY",
+   "like ",
+   "EVERY ",
    "fuc**ng",
-   "PLACE"
+   " PLACE"
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 459.82,
+    "y": 341.25,
+    "w": 735.26,
+    "h": 208.1,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "like ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "EVERY ",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": "fuc**ng",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": false
+       },
+       {
+        "text": " PLACE",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s9",
   "title": "i want to",
   "lines": [
    "i want to",
-   "READ BOOKS",
-   "with you"
+   " ",
+   "READ BOOKS ",
+   "with you",
+   " ",
+   " "
   ],
   "media": {
    "type": "image",
    "url": "/__l5e/assets-v1/849ebc11-eaea-4d80-950c-1da4ed7bd6ad/image10.jpeg"
   },
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 368.56,
+    "y": 90.0,
+    "w": 862.88,
+    "h": 711.3,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/849ebc11-eaea-4d80-950c-1da4ed7bd6ad/image10.jpeg",
+    "crop": [
+     0.0,
+     -51.637,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 372.83,
+    "y": 403.25,
+    "w": 858.61,
+    "h": 83.5,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 77.8,
+      "runs": [
+       {
+        "text": "i want to",
+        "sz": 55.6,
+        "color": "#FFFFFF",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 55.6,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "READ BOOKS ",
+        "sz": 55.6,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": "with you",
+        "sz": 55.6,
+        "color": "#FFFFFF",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 55.6,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 55.6,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s10",
   "title": "i want to",
   "lines": [
    "i want to",
+   " ",
    "WATCH MOVIES",
-   "with you"
+   " ",
+   "with you ",
+   " "
   ],
   "media": {
    "type": "image",
    "url": "/__l5e/assets-v1/f44e943f-72e3-4f43-808c-24b719c1be92/image11.jpeg"
   },
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 506.62,
+    "y": 150.57,
+    "w": 641.65,
+    "h": 598.87,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/f44e943f-72e3-4f43-808c-24b719c1be92/image11.jpeg",
+    "crop": [
+     0.0,
+     -28.54,
+     0.0,
+     -14.27
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 546.13,
+    "y": 341.17,
+    "w": 562.63,
+    "h": 229.32,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 67.8,
+      "runs": [
+       {
+        "text": "i want to",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 67.8,
+      "runs": [
+       {
+        "text": " ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "WATCH MOVIES",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 67.8,
+      "runs": [
+       {
+        "text": " ",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": true
+       },
+       {
+        "text": "with you ",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s11",
-  "title": "i want to",
+  "title": "i want to ",
   "lines": [
-   "i want to",
+   "i want to ",
    "DANCE IN RAIN",
-   "with you"
+   " ",
+   "with you "
   ],
   "media": {
    "type": "image",
    "url": "/__l5e/assets-v1/8e3bfba5-de0f-4ca1-8d5f-79ac170d1ede/image12.jpeg"
   },
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": 485.05,
+    "y": 138.24,
+    "w": 629.89,
+    "h": 623.52,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/8e3bfba5-de0f-4ca1-8d5f-79ac170d1ede/image12.jpeg",
+    "crop": [
+     0.0,
+     -23.12,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 515.03,
+    "y": 361.29,
+    "w": 569.94,
+    "h": 197.41,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 57.6,
+      "runs": [
+       {
+        "text": "i want to ",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 57.6,
+      "runs": [
+       {
+        "text": "DANCE IN RAIN",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 57.6,
+      "runs": [
+       {
+        "text": "with you ",
+        "sz": 68.5,
+        "color": "#FFFFFF",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s12",
@@ -151,69 +784,468 @@
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 722.38,
+    "y": 323.19,
+    "w": 112.17,
+    "h": 101.14,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "And",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 477.88,
+    "y": 375.94,
+    "w": 601.17,
+    "h": 132.28,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 124.9,
+      "runs": [
+       {
+        "text": "few things more",
+        "sz": 89.2,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s13",
-  "title": "I want to",
+  "title": "I want to ",
   "lines": [
-   "I want to",
+   "I want to ",
    "sing at the top of my lungs",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "hitchhike to places",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "late-night drives",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "watch sunsets",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "Earn billions",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "listen to music on earphones",
-   "with you",
-   "I want to",
+   " with you",
+   "I want to ",
    "Eat golgappe",
-   "with you"
+   " with you"
   ],
   "media": null,
   "delayMs": 7000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 25.53,
+    "y": 59.92,
+    "w": 1548.93,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "sing at the top of my lungs",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 193.48,
+    "y": 418.4,
+    "w": 1239.71,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "hitchhike to places",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 222.91,
+    "y": 294.46,
+    "w": 1180.85,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "late-night drives",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 279.03,
+    "y": 183.86,
+    "w": 1068.62,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "watch sunsets",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 308.15,
+    "y": 529.01,
+    "w": 1010.37,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "Earn billions",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 33.57,
+    "y": 639.61,
+    "w": 1566.43,
+    "h": 94.98,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 88.2,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 63.0,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "listen to music on earphones",
+        "sz": 63.0,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 63.0,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 291.66,
+    "y": 736.34,
+    "w": 1016.68,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "I want to ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "Eat golgappe",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": " with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s14",
-  "title": "wait a min let me explain",
+  "title": "wait a min let me explain ",
   "lines": [
-   "wait a min let me explain"
+   "wait a min let me explain "
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 422.7,
+    "y": 411.97,
+    "w": 754.59,
+    "h": 102.27,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 95.9,
+      "runs": [
+       {
+        "text": "wait a min let me explain ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s15",
   "title": "At first i thought it may be a random af",
   "lines": [
-   "At first i thought it may be a random affection with",
-   "you as we were continuously in connection"
+   "At first i thought it may be a random affection with ",
+   "you as we were continuously in connection "
   ],
   "media": null,
   "delayMs": 7000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 21.53,
+    "y": 406.63,
+    "w": 1556.94,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "At first i thought it may be a random affection with ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "you as we were continuously in connection ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s16",
   "title": "and it was disturbing me as i was contin",
   "lines": [
-   "and it was disturbing me as i was continuously thinking",
-   "about you"
+   "and it was disturbing me as i was continuously thinking ",
+   "about you "
   ],
   "media": null,
   "delayMs": 5760,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 0.0,
+    "y": 386.91,
+    "w": 1600.0,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "and it was disturbing me as i was continuously thinking ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "about you ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s17",
@@ -223,7 +1255,33 @@
   ],
   "media": null,
   "delayMs": 7000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 117.86,
+    "y": 275.6,
+    "w": 1364.28,
+    "h": 351.31,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 78.8,
+      "runs": [
+       {
+        "text": "So I started keeping my distance because I thought maybe it'd help me think about you less... and maybe, eventually, my feelings would fade.",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s18",
@@ -233,7 +1291,33 @@
   ],
   "media": null,
   "delayMs": 4620,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 290.67,
+    "y": 406.63,
+    "w": 1018.66,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "As you can see i was not calling you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s19",
@@ -243,48 +1327,190 @@
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 347.28,
+    "y": 421.08,
+    "w": 905.43,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Opposite to it , it started more",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s20",
   "title": "so i decided to do this kyuki sayad mai ",
   "lines": [
    "so i decided to do this kyuki sayad mai properly ye",
-   "kabhi bol na paaun"
+   "kabhi bol na paaun "
   ],
   "media": null,
   "delayMs": 6900,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 52.04,
+    "y": 406.63,
+    "w": 1495.93,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "so i decided to do this kyuki sayad mai properly ye",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "kabhi bol na paaun ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s21",
-  "title": "Okay",
+  "title": "Okay ",
   "lines": [
-   "Okay"
+   "Okay "
   ],
   "media": null,
   "delayMs": 2000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 721.57,
+    "y": 406.63,
+    "w": 156.86,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Okay ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s22",
-  "title": "why like all of a sudden",
+  "title": "why like all of a sudden ",
   "lines": [
-   "why like all of a sudden"
+   "why like all of a sudden "
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 429.56,
+    "y": 406.63,
+    "w": 740.88,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "why like all of a sudden ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s23",
-  "title": "Actually it is not",
+  "title": "Actually it is not ",
   "lines": [
-   "Actually it is not"
+   "Actually it is not "
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 551.31,
+    "y": 421.08,
+    "w": 497.37,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Actually it is not ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s24",
@@ -294,30 +1520,123 @@
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 355.49,
+    "y": 421.08,
+    "w": 889.02,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "I do not know when it started",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s25",
-  "title": "but i do know when it peaked",
+  "title": "but i do know when it peaked ",
   "lines": [
-   "but i do know when it peaked"
+   "but i do know when it peaked "
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 342.72,
+    "y": 406.63,
+    "w": 914.57,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but i do know when it peaked ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s26",
-  "title": "here",
+  "title": "here ",
   "lines": [
-   "here"
+   "here "
   ],
   "media": {
    "type": "video",
    "url": "/__l5e/assets-v1/9e8af3ef-fa03-4e1d-b7fb-2947dae0d709/VAHQ_GDq_Nc.mp4"
   },
   "delayMs": 2000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "video",
+    "x": 160.0,
+    "y": 90.0,
+    "w": 1280.0,
+    "h": 720.0,
+    "rot": 0.0,
+    "url": "/__l5e/assets-v1/9e8af3ef-fa03-4e1d-b7fb-2947dae0d709/VAHQ_GDq_Nc.mp4",
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 702.72,
+    "y": 406.63,
+    "w": 194.55,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "here ",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s27",
@@ -328,95 +1647,449 @@
   ],
   "media": null,
   "delayMs": 4620,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 660.02,
+    "y": 406.63,
+    "w": 279.97,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Why you?",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 433.0,
+    "y": 491.97,
+    "w": 734.01,
+    "h": 52.99,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 43.2,
+      "runs": [
+       {
+        "text": "(you will also know how it started)",
+        "sz": 48.0,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s28",
   "title": "Because you have that aesthetic sense in",
   "lines": [
-   "Because you have that aesthetic sense in you"
+   "Because you have that aesthetic sense in you "
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 161.94,
+    "y": 406.63,
+    "w": 1276.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Because you have that aesthetic sense in you ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s29",
-  "title": "ik sense nhi bna rha hun",
+  "title": "ik sense nhi bna rha hun ",
   "lines": [
-   "ik sense nhi bna rha hun"
+   "ik sense nhi bna rha hun "
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 430.03,
+    "y": 406.63,
+    "w": 739.94,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "ik sense nhi bna rha hun ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s30",
-  "title": "but like jaise dekho",
+  "title": "but like jaise dekho ",
   "lines": [
-   "but like jaise dekho"
+   "but like jaise dekho "
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 504.04,
+    "y": 406.63,
+    "w": 591.92,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but like jaise dekho ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s31",
   "title": "you do art , singing , read , write and ",
   "lines": [
-   "you do art , singing , read , write and you",
+   "you do art , singing , read , write and you ",
    "even play ukelele"
   ],
   "media": null,
   "delayMs": 6520,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 146.15,
+    "y": 406.63,
+    "w": 1307.71,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "you do art , singing , read , write and you ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "even play ukelele",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s32",
-  "title": "your ability to stay",
+  "title": " your ability to stay ",
   "lines": [
-   "your ability to stay",
-   "calm and",
-   "composed"
+   " your ability to stay ",
+   "calm and ",
+   "composed "
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 452.3,
+    "y": 352.74,
+    "w": 628.58,
+    "h": 211.18,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": " your ability to stay ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "calm and ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": true
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "composed ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s33",
-  "title": "you also study",
+  "title": " you also study ",
   "lines": [
-   "you also study"
+   " you also study ",
+   " "
   ],
   "media": null,
   "delayMs": 2340,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 464.18,
+    "y": 421.08,
+    "w": 628.58,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": " you also study ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": " ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s34",
-  "title": "so mere liye aisa",
+  "title": "so mere liye aisa ",
   "lines": [
-   "so mere liye aisa",
-   "rehta hai ki",
-   "mere partner ka",
+   "so mere liye aisa ",
+   "rehta hai ki ",
+   "mere partner ka ",
    "ek badhiya",
-   "si personality ho"
+   "si personality ho "
   ],
   "media": null,
   "delayMs": 6900,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 482.76,
+    "y": 284.41,
+    "w": 575.52,
+    "h": 347.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "so mere liye aisa ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "rehta hai ki ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "mere partner ka ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "ek badhiya",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "si personality ho ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s35",
   "title": "so as i got to know over time i was more",
   "lines": [
-   "so as i got to know over time i was more and more",
+   "so as i got to know over time i was more and more ",
    "impressed with you"
   ],
   "media": null,
   "delayMs": 7000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 186.03,
+    "y": 352.74,
+    "w": 1168.98,
+    "h": 211.18,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "so as i got to know over time i was more and more ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "impressed with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s36",
@@ -427,18 +2100,94 @@
   ],
   "media": null,
   "delayMs": 6140,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 186.03,
+    "y": 386.91,
+    "w": 1168.98,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "like even without meeting you in person",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i enjoy so much with you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s37",
-  "title": "i may not be making sense",
+  "title": "i may not be making sense ",
   "lines": [
-   "i may not be making sense",
-   "right now"
+   "i may not be making sense ",
+   "right now  "
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i may not be making sense ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "right now  ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s38",
@@ -448,7 +2197,33 @@
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "yaar dekho aisa hai",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s39",
@@ -458,18 +2233,82 @@
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "this is my first time proposing someone",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s40",
-  "title": "toh abhi mere liye ye likhna bhi",
+  "title": "toh abhi mere liye ye likhna bhi ",
   "lines": [
-   "toh abhi mere liye ye likhna bhi",
-   "thoda muskil hai"
+   "toh abhi mere liye ye likhna bhi ",
+   "thoda muskil hai "
   ],
   "media": null,
   "delayMs": 5000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "toh abhi mere liye ye likhna bhi ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "thoda muskil hai ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s41",
@@ -479,49 +2318,197 @@
   ],
   "media": null,
   "delayMs": 3100,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but you just know ki..........",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s42",
-  "title": "ab tak toh samaj hi gayi ho",
+  "title": "ab tak toh samaj hi gayi ho ",
   "lines": [
-   "ab tak toh samaj hi gayi ho"
+   "ab tak toh samaj hi gayi ho "
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "ab tak toh samaj hi gayi ho ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s43",
-  "title": "i have started",
+  "title": "i have started ",
   "lines": [
-   "i have started",
+   "i have started ",
    "liking you"
   ],
   "media": null,
   "delayMs": 3100,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i have started ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": "liking you",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s44",
-  "title": "my biggest concern",
+  "title": " my biggest concern ",
   "lines": [
-   "my biggest concern"
+   " my biggest concern "
   ],
   "media": null,
   "delayMs": 2340,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": " my biggest concern ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s45",
-  "title": "what if you do not share the same",
+  "title": "what if you do not share the same ",
   "lines": [
-   "what if you do not share the same",
-   "mutual emotion"
+   "what if you do not share the same ",
+   "mutual emotion "
   ],
   "media": null,
   "delayMs": 5000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "what if you do not share the same ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "mutual emotion ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s46",
@@ -531,27 +2518,105 @@
   ],
   "media": null,
   "delayMs": 3100,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "that could be a thing",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s47",
-  "title": "and i honestly can’t blame you for that",
+  "title": "and i honestly can\u2019t blame you for that ",
   "lines": [
-   "and i honestly can’t blame you for that"
+   "and i honestly can\u2019t blame you for that "
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "and i honestly can\u2019t blame you for that ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s48",
-  "title": "but just know",
+  "title": "but just know ",
   "lines": [
-   "but just know"
+   "but just know "
   ],
   "media": null,
   "delayMs": 2340,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but just know ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s49",
@@ -561,7 +2626,33 @@
   ],
   "media": null,
   "delayMs": 5380,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i am the funniest and happiest when i talk to you",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s50",
@@ -571,58 +2662,226 @@
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 275.45,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Now this could fuck our almost goated friendship",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s51",
-  "title": "but",
+  "title": "but ",
   "lines": [
-   "but"
+   "but "
   ],
   "media": null,
   "delayMs": 2000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 275.45,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s52",
-  "title": "whatever your response be",
+  "title": "whatever your response be ",
   "lines": [
-   "whatever your response be"
+   "whatever your response be "
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "whatever your response be ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s53",
-  "title": "i will be chill that you will know",
+  "title": "i will be chill that you will know ",
   "lines": [
-   "i will be chill that you will know",
+   "i will be chill that you will know ",
    "that how i feel about you"
   ],
   "media": null,
   "delayMs": 6520,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i will be chill that you will know ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "that how i feel about you",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s54",
-  "title": "i will just say",
+  "title": "i will just say ",
   "lines": [
-   "i will just say"
+   "i will just say "
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i will just say ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s55",
   "title": "it totally your choice shraddha to go in",
   "lines": [
-   "it totally your choice shraddha to go into this"
+   "it totally your choice shraddha to go into this "
   ],
   "media": null,
   "delayMs": 4620,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "it totally your choice shraddha to go into this ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s56",
@@ -632,7 +2891,33 @@
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i know you had some worst experience",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s57",
@@ -642,47 +2927,177 @@
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "your immidate resentment is very logical",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s58",
-  "title": "i will just say think through it",
+  "title": "i will just say think through it ",
   "lines": [
-   "i will just say think through it"
+   "i will just say think through it "
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 245.97,
+    "y": 386.91,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "i will just say think through it ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s59",
-  "title": "take your time",
+  "title": "take your time ",
   "lines": [
-   "take your time"
+   "take your time "
   ],
   "media": null,
   "delayMs": 2340,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 249.9,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "take your time ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s60",
-  "title": "Sit with it",
+  "title": "Sit with it ",
   "lines": [
-   "Sit with it"
+   "Sit with it "
   ],
   "media": null,
   "delayMs": 2340,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 249.9,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Sit with it ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s61",
   "title": "I would surely get devastated with the N",
   "lines": [
-   "I would surely get devastated with the NO"
+   "I would surely get devastated with the NO "
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 249.9,
+    "y": 421.08,
+    "w": 1049.11,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "I would surely get devastated with the NO ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s62",
@@ -692,7 +3107,33 @@
   ],
   "media": null,
   "delayMs": 3100,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but if you say YES",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s63",
@@ -702,88 +3143,334 @@
   ],
   "media": null,
   "delayMs": 5000,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 386.91,
+    "w": 1168.98,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "I will make this the best yes of your life",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s64",
-  "title": "yaar ab tumse kya hi filter rakhun",
+  "title": "yaar ab tumse kya hi filter rakhun ",
   "lines": [
-   "yaar ab tumse kya hi filter rakhun"
+   "yaar ab tumse kya hi filter rakhun "
   ],
   "media": null,
   "delayMs": 3860,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "yaar ab tumse kya hi filter rakhun ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s65",
-  "title": "meri itni gaand idhar 2 3 saal me kabhi",
+  "title": "meri itni gaand idhar 2 3 saal me kabhi ",
   "lines": [
-   "meri itni gaand idhar 2 3 saal me kabhi",
-   "nahi fati hai"
+   "meri itni gaand idhar 2 3 saal me kabhi ",
+   "nahi fati hai "
   ],
   "media": null,
   "delayMs": 5760,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 386.91,
+    "w": 1168.98,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "meri itni gaand idhar 2 3 saal me kabhi ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     },
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "nahi fati hai ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s66",
-  "title": "this can probalby be my last msg to you",
+  "title": "this can probalby be my last msg to you ",
   "lines": [
-   "this can probalby be my last msg to you"
+   "this can probalby be my last msg to you "
   ],
   "media": null,
   "delayMs": 4620,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 386.91,
+    "w": 1168.98,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "this can probalby be my last msg to you ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s67",
   "title": "but i am damn sure ki tu aisa toh nahi k",
   "lines": [
-   "but i am damn sure ki tu aisa toh nahi karegi"
+   "but i am damn sure ki tu aisa toh nahi karegi "
   ],
   "media": null,
   "delayMs": 5380,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 386.91,
+    "w": 1168.98,
+    "h": 142.84,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but i am damn sure ki tu aisa toh nahi karegi ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s68",
-  "title": "chalo ab kaafi likh diya hai",
+  "title": "chalo ab kaafi likh diya hai ",
   "lines": [
-   "chalo ab kaafi likh diya hai"
+   "chalo ab kaafi likh diya hai "
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "chalo ab kaafi likh diya hai ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s69",
-  "title": "just few last slides",
+  "title": "just few last slides ",
   "lines": [
-   "just few last slides"
+   "just few last slides "
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "just few last slides ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s70",
-  "title": "ye likhne me literally dar lag rha hai",
+  "title": "ye likhne me literally dar lag rha hai ",
   "lines": [
-   "ye likhne me literally dar lag rha hai"
+   "ye likhne me literally dar lag rha hai "
   ],
   "media": null,
   "delayMs": 4240,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "ye likhne me literally dar lag rha hai ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s71",
-  "title": "but koi naa let’s do it",
+  "title": "but koi naa let\u2019s do it ",
   "lines": [
-   "but koi naa let’s do it"
+   "but koi naa let\u2019s do it "
   ],
   "media": null,
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "but koi naa let\u2019s do it ",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s72",
@@ -796,18 +3483,97 @@
    "url": "/__l5e/assets-v1/effd3d97-15f0-424c-b256-ad3ae3fe59b3/image14.png"
   },
   "delayMs": 3480,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "image",
+    "x": -29.74,
+    "y": -280.98,
+    "w": 770.64,
+    "h": 1098.95,
+    "rot": -92.63,
+    "url": "/__l5e/assets-v1/effd3d97-15f0-424c-b256-ad3ae3fe59b3/image14.png",
+    "crop": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "Can i be your boyfriend ?",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "s73",
   "title": "please",
   "lines": [
    "please",
-   "haan",
+   " haan ",
    "bolde yaar"
   ],
   "media": null,
   "delayMs": 2720,
-  "hidden": false
+  "hidden": false,
+  "bg": "#FBE4E7",
+  "elements": [
+   {
+    "kind": "text",
+    "x": 215.51,
+    "y": 421.08,
+    "w": 1168.98,
+    "h": 74.51,
+    "rot": 0.0,
+    "anchor": "t",
+    "paragraphs": [
+     {
+      "align": "ctr",
+      "lineHeightPt": 61.7,
+      "runs": [
+       {
+        "text": "please",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       },
+       {
+        "text": " haan ",
+        "sz": 68.5,
+        "color": "#FF66C4",
+        "bold": true
+       },
+       {
+        "text": "bolde yaar",
+        "sz": 68.5,
+        "color": "#000000",
+        "bold": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

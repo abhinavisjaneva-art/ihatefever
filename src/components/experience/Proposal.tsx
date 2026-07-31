@@ -39,27 +39,32 @@ export function Proposal({
         {current.message || settings.proposal.question}
       </motion.h2>
 
-      <div className="flex items-center justify-center gap-12">
+      <div className="flex items-center justify-center gap-16">
         <motion.button
           animate={{ scale: current.yesScale }}
-          transition={{ type: "spring", stiffness: 160, damping: 20 }}
+          whileHover={{ scale: current.yesScale * 1.06 }}
+          whileTap={{ scale: current.yesScale * 0.97 }}
+          transition={{ type: "spring", stiffness: 160, damping: 18 }}
           onClick={onYes}
-          className="rounded-full border border-foreground/25 bg-foreground/[0.06] px-10 py-4 text-lg tracking-[0.3em] text-foreground transition-colors hover:bg-foreground/[0.12]"
+          className="rounded-full border-2 border-foreground/35 bg-foreground/[0.08] px-20 py-8 text-3xl font-medium tracking-[0.35em] text-foreground shadow-[0_0_60px_-20px_currentColor] transition-colors hover:bg-foreground/[0.16]"
         >
           {settings.proposal.yesLabel}
         </motion.button>
         <motion.button
           animate={{ scale: Math.max(0.08, current.noScale) }}
-          transition={{ type: "spring", stiffness: 160, damping: 20 }}
+          whileHover={{ scale: Math.max(0.08, current.noScale) * 1.04 }}
+          whileTap={{ scale: Math.max(0.08, current.noScale) * 0.94 }}
+          transition={{ type: "spring", stiffness: 160, damping: 18 }}
           onClick={() => {
             onNo(stage + 1);
             setStage((s) => Math.min(s + 1, stages.length - 1));
           }}
-          className="rounded-full border border-border px-10 py-4 text-lg tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground"
+          className="rounded-full border-2 border-border px-20 py-8 text-3xl font-medium tracking-[0.35em] text-muted-foreground transition-colors hover:text-foreground"
         >
           {settings.proposal.noLabel}
         </motion.button>
       </div>
+
     </motion.section>
   );
 }
@@ -80,7 +85,7 @@ export function YesSequence({
 
   useEffect(() => {
     if (showVideo && !settings.yes.videoUrl) {
-      const id = setTimeout(onFinished, 1200);
+      const id = setTimeout(onFinished, 500);
       return () => clearTimeout(id);
     }
     return undefined;

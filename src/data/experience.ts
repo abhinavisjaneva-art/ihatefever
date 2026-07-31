@@ -2,6 +2,23 @@ import sceneSeed from "./scenes.seed.json";
 
 export type SceneMedia = { type: "image" | "video"; url: string };
 
+export type TextRunSpec = { text: string; sz: number; color: string; bold: boolean };
+export type ParagraphSpec = { align: string; lineHeightPt: number | null; runs: TextRunSpec[] };
+
+export type SceneElement = {
+  kind: "image" | "video" | "text" | "shape";
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rot: number;
+  url?: string;
+  crop?: number[];
+  fill?: string;
+  anchor?: string;
+  paragraphs?: ParagraphSpec[];
+};
+
 export type Scene = {
   id: string;
   title: string;
@@ -9,6 +26,8 @@ export type Scene = {
   media: SceneMedia | null;
   delayMs: number;
   hidden: boolean;
+  bg?: string;
+  elements?: SceneElement[];
 };
 
 export type ProposalStage = { message: string; noScale: number; yesScale: number };
@@ -77,7 +96,7 @@ export const DEFAULT_SETTINGS: Settings = {
     videoUrl: "",
   },
   ending: { startAgainLabel: "Start Again", continueLabel: "Continue" },
-  music: { url: "", volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 1500 },
+  music: { url: "", volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
   timing: { fadeMs: 300, firstRunDelays: true, videoDelayMs: 600 },
 };
 
@@ -97,6 +116,8 @@ export function normalizeExperience(data: unknown): Experience {
       delayMs: Number.isFinite(scene.delayMs) ? scene.delayMs : 3000,
       hidden: Boolean(scene.hidden),
       media: scene.media ?? null,
+      bg: scene.bg ?? "#000000",
+      elements: Array.isArray(scene.elements) ? scene.elements : [],
     })),
     settings: {
       ...DEFAULT_SETTINGS,
