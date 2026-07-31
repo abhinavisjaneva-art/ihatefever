@@ -100,7 +100,7 @@ function PasscodeCard({ onUnlocked }: { onUnlocked: () => void }) {
 }
 
 
-function Dashboard() {
+function Dashboard({ onLocked }: { onLocked: () => void }) {
   const [draft, setDraft] = useState<Experience | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
   const [tab, setTab] = useState<"overview" | "scenes" | "text" | "media">("overview");
@@ -110,21 +110,10 @@ function Dashboard() {
   const firstLoad = useRef(true);
 
   useEffect(() => {
-    loadExperience("draft").then((d) => setDraft(d.scenes.length ? d : DEFAULT_EXPERIENCE));
-    supabase
-      .from("experience_events")
-      .select("type")
-      .then(({ data }) => {
-        const rows = data ?? [];
-        const count = (t: string) => rows.filter((r) => r.type === t).length;
-        setStats({
-          visits: count("visit"),
-          begins: count("begin"),
-          completes: count("complete"),
-          yes: count("yes"),
-          no: count("no"),
-        });
-      });
+    adminLoadVersion({ data: { label: "draft" } })
+      .then(({ json }) => setDraft(json ? normalizeExperience(JSON.parse(json)) : DEFAULT_EXPERIENCE))
+      .catch(() => setDraft(DEFAULT_EXPERIENCE));
+    adminStats().then(setStats).catch(() => undefined);
   }, []);
 
   // Auto-save draft — no save button.
@@ -136,9 +125,9 @@ function Dashboard() {
     }
     setStatus("Saving…");
     const id = setTimeout(() => {
-      saveExperience("draft", draft)
+      adminSaveVersion({ data: { label: "draft", json: JSON.stringify(draft) } })
         .then(() => setStatus("Draft saved"))
-        .catch((e) => setStatus(e.message));
+        .catch((e: Error) => setStatus(e.message));
     }, 900);
     return () => clearTimeout(id);
   }, [draft]);
@@ -161,17 +150,18 @@ function Dashboard() {
           </a>
           <button
             onClick={() =>
-              saveExperience("published", draft)
+              adminSaveVersion({ data: { label: "published", json: JSON.stringify(draft) } })
                 .then(() => setStatus("Published"))
-                .catch((e) => setStatus(e.message))
+                .catch((e: Error) => setStatus(e.message))
             }
             className="rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
           >
             PUBLISH
           </button>
-          <button onClick={() => supabase.auth.signOut()} className="hover:text-foreground">
-            SIGN OUT
+          <button onClick={() => adminLogout().then(onLocked)} className="hover:text-foreground">
+            LOCK
           </button>
+
         </div>
       </header>
 
