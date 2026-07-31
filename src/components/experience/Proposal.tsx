@@ -48,7 +48,7 @@ export function Proposal({
       exit={{ opacity: 0 }}
       transition={{ duration: fadeMs / 1000 }}
       className="absolute inset-0"
-      style={scene?.bg ? { background: scene.bg } : undefined}
+      style={{ background: scene?.bg ?? "#000000" }}
     >
       {elements ? (
         <SceneStage elements={elements} bg={scene?.bg ?? "#000000"} sceneId={`${scene?.id ?? "proposal"}-${stage}`} />
