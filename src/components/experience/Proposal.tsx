@@ -15,7 +15,11 @@ export function Proposal({
 }) {
   const [stage, setStage] = useState(0);
   const stages = settings.proposal.stages;
-  const current = stages[Math.min(stage, stages.length - 1)];
+  const current = stages[Math.min(stage, stages.length - 1)] ?? {
+    message: settings.proposal.question,
+    noScale: 1,
+    yesScale: 1,
+  };
 
   return (
     <motion.section
