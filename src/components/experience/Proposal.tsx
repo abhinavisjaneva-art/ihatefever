@@ -85,7 +85,7 @@ export function YesSequence({
 
   useEffect(() => {
     if (showVideo && !settings.yes.videoUrl) {
-      const id = setTimeout(onFinished, 1200);
+      const id = setTimeout(onFinished, 500);
       return () => clearTimeout(id);
     }
     return undefined;
