@@ -2548,9 +2548,9 @@
  },
  {
   "id": "s47",
-  "title": "and i honestly can\u2019t blame you for that ",
+  "title": "and i honestly can’t blame you for that ",
   "lines": [
-   "and i honestly can\u2019t blame you for that "
+   "and i honestly can’t blame you for that "
   ],
   "media": null,
   "delayMs": 4240,
@@ -2571,7 +2571,7 @@
       "lineHeightPt": 61.7,
       "runs": [
        {
-        "text": "and i honestly can\u2019t blame you for that ",
+        "text": "and i honestly can’t blame you for that ",
         "sz": 68.5,
         "color": "#000000",
         "bold": false
@@ -3438,9 +3438,9 @@
  },
  {
   "id": "s71",
-  "title": "but koi naa let\u2019s do it ",
+  "title": "but koi naa let’s do it ",
   "lines": [
-   "but koi naa let\u2019s do it "
+   "but koi naa let’s do it "
   ],
   "media": null,
   "delayMs": 3480,
@@ -3461,7 +3461,7 @@
       "lineHeightPt": 61.7,
       "runs": [
        {
-        "text": "but koi naa let\u2019s do it ",
+        "text": "but koi naa let’s do it ",
         "sz": 68.5,
         "color": "#000000",
         "bold": false
@@ -3519,56 +3519,6 @@
         "sz": 68.5,
         "color": "#FF66C4",
         "bold": true
-       }
-      ]
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "s73",
-  "title": "please",
-  "lines": [
-   "please",
-   " haan ",
-   "bolde yaar"
-  ],
-  "media": null,
-  "delayMs": 2720,
-  "hidden": false,
-  "bg": "#FBE4E7",
-  "elements": [
-   {
-    "kind": "text",
-    "x": 215.51,
-    "y": 421.08,
-    "w": 1168.98,
-    "h": 74.51,
-    "rot": 0.0,
-    "anchor": "t",
-    "paragraphs": [
-     {
-      "align": "ctr",
-      "lineHeightPt": 61.7,
-      "runs": [
-       {
-        "text": "please",
-        "sz": 68.5,
-        "color": "#000000",
-        "bold": false
-       },
-       {
-        "text": " haan ",
-        "sz": 68.5,
-        "color": "#FF66C4",
-        "bold": true
-       },
-       {
-        "text": "bolde yaar",
-        "sz": 68.5,
-        "color": "#000000",
-        "bold": false
        }
       ]
      }
