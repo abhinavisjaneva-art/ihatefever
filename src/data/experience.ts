@@ -43,7 +43,7 @@ export type Settings = {
     noLabel: string;
     stages: ProposalStage[];
   };
-  yes: { sentence: string; pauseMs: number; videoUrl: string };
+  yes: { sentence: string; pauseMs: number; videoUrl: string; videoIntro: string; videoRotate: number };
   ending: { startAgainLabel: string; continueLabel: string };
   music: { url: string; volume: number; loop: boolean; fadeInMs: number; fadeOutMs: number };
   timing: { fadeMs: number; firstRunDelays: boolean; videoDelayMs: number };
