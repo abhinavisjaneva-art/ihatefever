@@ -96,6 +96,8 @@ export const DEFAULT_SETTINGS: Settings = {
     sentence: "I was hoping you'd say that.",
     pauseMs: 2600,
     videoUrl: "",
+    videoIntro: "Here is a message for you.",
+    videoRotate: 90,
   },
   ending: { startAgainLabel: "Start Again", continueLabel: "Continue" },
   music: { url: irisAsset.url, volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
