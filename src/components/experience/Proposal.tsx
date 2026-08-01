@@ -124,7 +124,8 @@ export function YesSequence({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="absolute inset-0 flex items-center justify-center bg-background px-24"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-24"
+      style={{ background: showVideo ? "#FBE4E7" : undefined }}
     >
       {!showVideo ? (
         <motion.p
@@ -136,19 +137,24 @@ export function YesSequence({
           {settings.yes.sentence}
         </motion.p>
       ) : settings.yes.videoUrl ? (
-        <video
-          src={settings.yes.videoUrl}
-          autoPlay
-          playsInline
-          onEnded={onFinished}
-          className="h-full w-full object-cover"
-        />
+        <>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-tight text-[#FF66C4]"
+          >
+            {settings.yes.videoIntro}
+          </motion.p>
+          <VideoPlayer url={settings.yes.videoUrl} rotate={settings.yes.videoRotate} onEnded={onFinished} />
+        </>
       ) : (
         <p className="text-sm tracking-[0.3em] text-muted-foreground">…</p>
       )}
     </motion.section>
   );
 }
+
 
 export function Ending({
   settings,
