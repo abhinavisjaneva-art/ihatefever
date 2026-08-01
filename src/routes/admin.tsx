@@ -418,6 +418,16 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               accept="video/*"
               onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: url } } }))}
             />
+            <Field
+              label="Text shown above the video"
+              value={draft.settings.yes.videoIntro}
+              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoIntro: v } } }))}
+            />
+            <Field
+              label="Video rotation (0 / 90 / 180 / 270)"
+              value={String(draft.settings.yes.videoRotate)}
+              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoRotate: Number(v) || 0 } } }))}
+            />
           </div>
           <div className="space-y-4">
             <h2 className="font-display text-xl">Timing</h2>

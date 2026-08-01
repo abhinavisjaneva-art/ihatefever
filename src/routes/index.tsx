@@ -103,7 +103,9 @@ function ExperiencePage() {
         loop={settings.music.loop}
         fadeInMs={settings.music.fadeInMs}
         playing={phase !== "opening"}
-        visible={!cursorHidden && phase !== "opening"}
+        fadeOut={phase === "yes" || phase === "ending"}
+        fadeOutMs={settings.music.fadeOutMs}
+        visible={!cursorHidden && phase !== "opening" && phase !== "yes"}
       />
 
       <AnimatePresence mode="wait">

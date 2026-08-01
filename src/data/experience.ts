@@ -43,7 +43,7 @@ export type Settings = {
     noLabel: string;
     stages: ProposalStage[];
   };
-  yes: { sentence: string; pauseMs: number; videoUrl: string };
+  yes: { sentence: string; pauseMs: number; videoUrl: string; videoIntro: string; videoRotate: number };
   ending: { startAgainLabel: string; continueLabel: string };
   music: { url: string; volume: number; loop: boolean; fadeInMs: number; fadeOutMs: number };
   timing: { fadeMs: number; firstRunDelays: boolean; videoDelayMs: number };
@@ -96,6 +96,8 @@ export const DEFAULT_SETTINGS: Settings = {
     sentence: "I was hoping you'd say that.",
     pauseMs: 2600,
     videoUrl: "",
+    videoIntro: "Here is a message for you.",
+    videoRotate: 90,
   },
   ending: { startAgainLabel: "Start Again", continueLabel: "Continue" },
   music: { url: irisAsset.url, volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
