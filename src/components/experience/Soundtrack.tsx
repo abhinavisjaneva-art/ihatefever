@@ -8,6 +8,8 @@ type Props = {
   fadeInMs: number;
   playing: boolean;
   visible?: boolean;
+  fadeOut?: boolean;
+  fadeOutMs?: number;
 };
 
 const WAVE =
@@ -20,7 +22,7 @@ const WAVE =
  * Mounted once for the whole experience. The audio element is never re-created,
  * so the soundtrack never restarts between scenes.
  */
-export function Soundtrack({ url, volume, loop, fadeInMs, playing, visible = true }: Props) {
+export function Soundtrack({ url, volume, loop, fadeInMs, playing, visible = true, fadeOut = false, fadeOutMs = 1200 }: Props) {
   const ref = useRef<HTMLAudioElement | null>(null);
   const started = useRef(false);
   const [paused, setPaused] = useState(false);
@@ -56,6 +58,24 @@ export function Soundtrack({ url, volume, loop, fadeInMs, playing, visible = tru
     if (el) el.muted = muted;
   }, [muted]);
 
+  // Fade the soundtrack down (e.g. when the closing video takes over).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !fadeOut) return undefined;
+    const steps = 30;
+    const from = el.volume;
+    let i = 0;
+    const id = setInterval(() => {
+      i += 1;
+      el.volume = Math.max(0, from * (1 - i / steps));
+      if (i >= steps) {
+        clearInterval(id);
+        el.pause();
+      }
+    }, Math.max(20, fadeOutMs / steps));
+    return () => clearInterval(id);
+  }, [fadeOut, fadeOutMs]);
+
   if (!url) return null;
 
   const toggle = () => {
@@ -77,7 +97,7 @@ export function Soundtrack({ url, volume, loop, fadeInMs, playing, visible = tru
     el.currentTime = ((e.clientX - rect.left) / rect.width) * el.duration;
   };
 
-  const showBar = playing && visible;
+  const showBar = playing && visible && !fadeOut;
 
   return (
     <>
