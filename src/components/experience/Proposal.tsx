@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import type { Scene, Settings } from "@/data/experience";
 import { SceneStage } from "./SceneStage";
+import { VideoPlayer } from "./VideoPlayer";
 
 export function Proposal({
   settings,
