@@ -14,6 +14,7 @@ export function useAutoHideCursor(delay = 3000) {
       setHidden(false);
       arm();
     };
+    if (window.matchMedia("(pointer: coarse)").matches) return undefined;
     arm();
     window.addEventListener("mousemove", onMove);
     return () => {

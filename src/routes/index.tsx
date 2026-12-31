@@ -5,15 +5,19 @@ import { useExperience, track } from "@/lib/experience-store";
 import { SceneView } from "@/components/experience/SceneView";
 import { Proposal, Ending } from "@/components/experience/Proposal";
 import { Soundtrack } from "@/components/experience/Soundtrack";
-import { useAutoHideCursor, useLargeScreen } from "@/hooks/use-experience-ui";
+import { useAutoHideCursor } from "@/hooks/use-experience-ui";
+import { playSfx, preloadSfx, unlockSfx } from "@/lib/sfx";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Hey you — an experience" },
-      { name: "description", content: "A quiet, cinematic experience made for one person. Best on a laptop, with the volume on." },
+      {
+        name: "description",
+        content: "A quiet, handmade experience made for one person. Best with the volume on.",
+      },
       { property: "og:title", content: "Hey you — an experience" },
-      { property: "og:description", content: "A quiet, cinematic experience made for one person." },
+      { property: "og:description", content: "A quiet, handmade experience made for one person." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
@@ -27,16 +31,23 @@ export const Route = createFileRoute("/")({
 
 type Phase = "opening" | "scenes" | "proposal" | "ending";
 
+/** Closing YES video is retired. Published settings.yes.videoUrl must never render. */
+const CLOSING_VIDEO_ENABLED = false;
+
+function openingLines(lines: string[]) {
+  return lines.filter((line) => !/laptop|larger screen/i.test(line));
+}
+
 function ExperiencePage() {
   const { preview } = useSearch({ from: "/" });
   const { data } = useExperience(preview === "draft" ? "draft" : "published");
-  const large = useLargeScreen();
   const cursorHidden = useAutoHideCursor(3000);
 
   const [phase, setPhase] = useState<Phase>("opening");
   const [index, setIndex] = useState(0);
   useEffect(() => {
     void track("visit");
+    preloadSfx();
   }, []);
 
   const scenes = useMemo(() => (data?.scenes ?? []).filter((s) => !s.hidden), [data]);
@@ -46,6 +57,7 @@ function ExperiencePage() {
 
   const next = useCallback(() => {
     if (phase !== "scenes") return;
+    playSfx("page");
     setIndex((i) => {
       if (i >= scenes.length - 1) {
         setPhase("proposal");
@@ -57,6 +69,7 @@ function ExperiencePage() {
 
   const prev = useCallback(() => {
     if (phase !== "scenes") return;
+    playSfx("page");
     setIndex((i) => Math.max(0, i - 1));
   }, [phase]);
 
@@ -72,7 +85,6 @@ function ExperiencePage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, prev]);
 
-  // Preload neighbouring media, lazy-load the rest.
   useEffect(() => {
     [index + 1, index + 2].forEach((i) => {
       const m = scenes[i]?.media;
@@ -83,20 +95,18 @@ function ExperiencePage() {
     });
   }, [index, scenes]);
 
-  if (large === null || !settings) return <div className="min-h-screen bg-background" />;
+  if (!settings) return <div className="min-h-screen bg-background" />;
 
-  if (!large) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-8">
-        <p className="max-w-sm text-center text-base font-light leading-relaxed text-muted-foreground">
-          {settings.mobileMessage}
-        </p>
-      </main>
-    );
-  }
+  // Hard guard: even if published data still has a YES video URL, never enter a video phase.
+  const yesVideoUrl =
+    CLOSING_VIDEO_ENABLED && settings && "yes" in settings
+      ? String((settings as { yes?: { videoUrl?: string } }).yes?.videoUrl ?? "")
+      : "";
 
   return (
-    <main className={`relative min-h-screen overflow-hidden bg-background ${cursorHidden && phase !== "opening" ? "cursor-none" : ""}`}>
+    <main
+      className={`relative min-h-screen overflow-hidden bg-background ${cursorHidden && phase !== "opening" ? "cursor-none" : ""}`}
+    >
       <Soundtrack
         url={settings.music.url}
         volume={settings.music.volume}
@@ -105,7 +115,7 @@ function ExperiencePage() {
         playing={phase !== "opening"}
         fadeOut={phase === "ending"}
         fadeOutMs={settings.music.fadeOutMs}
-        visible={!cursorHidden && phase !== "opening"}
+        visible={phase !== "opening"}
       />
 
       <AnimatePresence mode="wait">
@@ -116,24 +126,42 @@ function ExperiencePage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6 }}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-14"
+            className="scrap-desk absolute inset-0 flex items-center justify-center px-4"
           >
-            <div className="space-y-3 text-center">
-              {settings.opening.lines.map((line, i) => (
-                <p key={i} className="text-[0.95rem] font-light leading-relaxed tracking-wide text-muted-foreground">
-                  {line}
-                </p>
-              ))}
+            <div className="scrap-note">
+              <span
+                className="scrap-tape"
+                style={{ top: -12, left: 28, transform: "rotate(-10deg)" }}
+              />
+              <span
+                className="scrap-tape"
+                style={{ top: -10, right: 30, transform: "rotate(8deg)", background: "#f3c1d0" }}
+              />
+              <p className="font-display text-[clamp(3.4rem,12vw,6.5rem)] leading-none text-[#c2185b]">
+                Hey!!
+              </p>
+              <div className="mt-4 space-y-2">
+                {openingLines(settings.opening.lines).map((line, i) => (
+                  <p
+                    key={i}
+                    className="text-[0.98rem] font-semibold leading-relaxed text-[#2c2420]"
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+              <button
+                onClick={() => {
+                  unlockSfx();
+                  playSfx("begin");
+                  void track("begin");
+                  setPhase("scenes");
+                }}
+                className="scrap-begin"
+              >
+                {settings.opening.beginLabel} →
+              </button>
             </div>
-            <button
-              onClick={() => {
-                void track("begin");
-                setPhase("scenes");
-              }}
-              className="text-sm tracking-[0.35em] text-foreground/80 transition-colors hover:text-foreground"
-            >
-              {settings.opening.beginLabel} →
-            </button>
           </motion.section>
         )}
 
@@ -155,7 +183,7 @@ function ExperiencePage() {
           />
         )}
 
-        {phase === "ending" && (
+        {phase === "ending" && !yesVideoUrl && (
           <Ending
             key="ending"
             settings={settings}
@@ -175,20 +203,22 @@ function ExperiencePage() {
         <>
           <button
             onClick={prev}
+            onMouseEnter={() => playSfx("hover")}
             disabled={index === 0}
             aria-label="Previous"
-            className="fixed bottom-8 left-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-black text-3xl text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-110 disabled:opacity-25"
+            className="scrap-nav scrap-nav-prev"
           >
             ←
           </button>
           <button
             onClick={next}
+            onMouseEnter={() => playSfx("hover")}
             aria-label="Next"
-            className="fixed bottom-8 right-10 z-30 flex h-16 w-16 items-center justify-center rounded-full bg-black text-3xl text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-110"
+            className="scrap-nav scrap-nav-next"
           >
             →
           </button>
-          <span className="fixed bottom-24 left-1/2 -translate-x-1/2 text-[0.7rem] tracking-[0.25em] text-muted-foreground/40">
+          <span className="scrap-count">
             {index + 1} / {scenes.length}
           </span>
         </>
