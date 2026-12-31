@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import type { Scene, Settings } from "@/data/experience";
 import { SceneStage } from "./SceneStage";
+import { playSfx } from "@/lib/sfx";
 
 export function Proposal({
   settings,
@@ -34,12 +35,33 @@ export function Proposal({
       const run = p.runs[0];
       return {
         ...el,
-        paragraphs: [{ ...p, runs: [{ text: message, sz: run?.sz ?? 54, color: run?.color ?? "#FF66C4", bold: run?.bold ?? true }] }],
+        paragraphs: [
+          {
+            ...p,
+            runs: [
+              {
+                text: message,
+                sz: run?.sz ?? 54,
+                color: run?.color ?? "#2c2420",
+                bold: run?.bold ?? true,
+              },
+            ],
+          },
+        ],
       };
     });
   }, [scene, message]);
 
   const noScale = Math.max(0.1, current.noScale);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const check = () => setCompact(window.innerWidth < 720);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  // Keep the growing YES button on a phone without covering the question or the player.
+  const yesScale = compact ? Math.min(current.yesScale, 1.28) : current.yesScale;
 
   return (
     <motion.section
@@ -47,33 +69,40 @@ export function Proposal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: fadeMs / 1000 }}
-      className="absolute inset-0"
-      style={{ background: scene?.bg ?? "#000000" }}
+      className="absolute inset-0 scrap-desk scrap-desk-blush"
     >
       {elements ? (
-        <SceneStage elements={elements} bg={scene?.bg ?? "#000000"} sceneId={`${scene?.id ?? "proposal"}-${stage}`} />
+        <SceneStage
+          elements={elements}
+          bg={scene?.bg ?? "#FBE4E7"}
+          sceneId={`${scene?.id ?? "proposal"}-${stage}`}
+        />
       ) : (
-        <div className="absolute inset-0 flex items-start justify-center pt-[22vh] px-24">
+        <div className="absolute inset-0 flex items-start justify-center px-6 pt-[18vh]">
           <motion.h2
             key={message}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="max-w-4xl text-center font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.05] tracking-tight text-foreground"
+            className="max-w-4xl text-center font-display text-[clamp(2.2rem,6vw,4.4rem)] leading-[1.05] text-[#2c2420]"
           >
             {message}
           </motion.h2>
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-[14vh] flex items-center justify-center gap-14">
+      <div className="scrap-proposal-actions">
         <motion.button
-          animate={{ scale: current.yesScale }}
-          whileHover={{ scale: current.yesScale * 1.06 }}
-          whileTap={{ scale: current.yesScale * 0.97 }}
+          animate={{ scale: yesScale }}
+          whileHover={{ scale: yesScale * 1.04 }}
+          whileTap={{ scale: yesScale * 0.97 }}
           transition={{ type: "spring", stiffness: 160, damping: 18 }}
-          onClick={onYes}
-          className="pointer-events-auto rounded-full bg-[#FF66C4] px-16 py-6 text-2xl font-semibold tracking-[0.3em] text-white shadow-[0_18px_60px_-18px_rgba(0,0,0,0.55)]"
+          onMouseEnter={() => playSfx("hover")}
+          onClick={() => {
+            playSfx("yes");
+            onYes();
+          }}
+          className="scrap-yes pointer-events-auto rounded-full bg-[#c2185b] px-8 py-3 text-lg font-bold tracking-[0.22em] text-white shadow-[4px_5px_0_#2c2420] sm:px-14 sm:py-5 sm:text-2xl"
         >
           {settings.proposal.yesLabel}
         </motion.button>
@@ -83,10 +112,11 @@ export function Proposal({
           whileTap={{ scale: noScale * 0.94 }}
           transition={{ type: "spring", stiffness: 160, damping: 18 }}
           onClick={() => {
+            playSfx("no");
             onNo(stage + 1);
             setStage((s) => Math.min(s + 1, stages.length - 1));
           }}
-          className="pointer-events-auto rounded-full border-2 border-black/40 bg-white/70 px-16 py-6 text-2xl font-semibold tracking-[0.3em] text-black/70"
+          className="pointer-events-auto rounded-full border-2 border-[#2c2420] bg-white px-8 py-3 text-lg font-bold tracking-[0.22em] text-[#2c2420] sm:px-14 sm:py-5 sm:text-2xl"
         >
           {settings.proposal.noLabel}
         </motion.button>
@@ -94,7 +124,6 @@ export function Proposal({
     </motion.section>
   );
 }
-
 
 export function Ending({
   settings,
@@ -110,21 +139,36 @@ export function Ending({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
-      className="absolute inset-0 flex items-center justify-center gap-10"
+      className="absolute inset-0 scrap-desk flex items-center justify-center px-5"
     >
-      <button
-        onClick={onStartAgain}
-        className="text-sm tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {settings.ending.startAgainLabel}
-      </button>
-      <span className="h-4 w-px bg-border" />
-      <button
-        onClick={onContinue}
-        className="text-sm tracking-[0.3em] text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {settings.ending.continueLabel}
-      </button>
+      <div className="scrap-note">
+        <span className="scrap-tape" style={{ top: -12, left: 28, transform: "rotate(-8deg)" }} />
+        <span
+          className="scrap-tape"
+          style={{ top: -10, right: 32, transform: "rotate(7deg)", background: "#f3c1d0" }}
+        />
+        <div className="flex items-center justify-center gap-6">
+          <button
+            onClick={() => {
+              playSfx("page");
+              onStartAgain();
+            }}
+            className="text-sm font-bold tracking-[0.18em] text-[#2c2420]"
+          >
+            {settings.ending.startAgainLabel}
+          </button>
+          <span className="h-4 w-px bg-[#d7c4b4]" />
+          <button
+            onClick={() => {
+              playSfx("page");
+              onContinue();
+            }}
+            className="text-sm font-bold tracking-[0.18em] text-[#2c2420]"
+          >
+            {settings.ending.continueLabel}
+          </button>
+        </div>
+      </div>
     </motion.section>
   );
 }
