@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import type { Scene, Settings } from "@/data/experience";
 import { SceneStage } from "./SceneStage";
-import { VideoPlayer } from "./VideoPlayer";
 
 export function Proposal({
   settings,
@@ -92,66 +91,6 @@ export function Proposal({
           {settings.proposal.noLabel}
         </motion.button>
       </div>
-    </motion.section>
-  );
-}
-
-
-export function YesSequence({
-  settings,
-  onFinished,
-}: {
-  settings: Settings;
-  onFinished: () => void;
-}) {
-  const [showVideo, setShowVideo] = useState(false);
-
-  useEffect(() => {
-    const id = setTimeout(() => setShowVideo(true), settings.yes.pauseMs + settings.timing.videoDelayMs);
-    return () => clearTimeout(id);
-  }, [settings.yes.pauseMs, settings.timing.videoDelayMs]);
-
-  useEffect(() => {
-    if (showVideo && !settings.yes.videoUrl) {
-      const id = setTimeout(onFinished, 500);
-      return () => clearTimeout(id);
-    }
-    return undefined;
-  }, [showVideo, settings.yes.videoUrl, onFinished]);
-
-  return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-24"
-      style={{ background: showVideo ? "#FBE4E7" : undefined }}
-    >
-      {!showVideo ? (
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 0.4 }}
-          className="max-w-3xl text-center font-display text-[clamp(1.8rem,3.4vw,3rem)] leading-tight text-foreground"
-        >
-          {settings.yes.sentence}
-        </motion.p>
-      ) : settings.yes.videoUrl ? (
-        <>
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center font-display text-[clamp(1.6rem,3vw,2.6rem)] leading-tight text-[#FF66C4]"
-          >
-            {settings.yes.videoIntro}
-          </motion.p>
-          <VideoPlayer url={settings.yes.videoUrl} rotate={settings.yes.videoRotate} onEnded={onFinished} />
-        </>
-      ) : (
-        <p className="text-sm tracking-[0.3em] text-muted-foreground">…</p>
-      )}
     </motion.section>
   );
 }

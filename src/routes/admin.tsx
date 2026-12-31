@@ -334,11 +334,6 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, mobileMessage: v } }))}
             />
             <Field
-              label="Sentence after YES"
-              value={draft.settings.yes.sentence}
-              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, sentence: v } } }))}
-            />
-            <Field
               label="Start again label"
               value={draft.settings.ending.startAgainLabel}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, ending: { ...d.settings.ending, startAgainLabel: v } } }))}
@@ -387,7 +382,7 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
       {tab === "media" && (
         <div className="grid grid-cols-2 gap-8">
           <div className="space-y-4">
-            <h2 className="font-display text-xl">Soundtrack & video</h2>
+            <h2 className="font-display text-xl">Soundtrack</h2>
             <Field
               label="Music URL"
               value={draft.settings.music.url}
@@ -408,26 +403,6 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               value={String(draft.settings.music.fadeInMs)}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, music: { ...d.settings.music, fadeInMs: Number(v) || 0 } } }))}
             />
-            <Field
-              label="Proposal video URL"
-              value={draft.settings.yes.videoUrl}
-              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: v } } }))}
-            />
-            <UploadButton
-              label="Upload proposal video"
-              accept="video/*"
-              onDone={(url) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoUrl: url } } }))}
-            />
-            <Field
-              label="Text shown above the video"
-              value={draft.settings.yes.videoIntro}
-              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoIntro: v } } }))}
-            />
-            <Field
-              label="Video rotation (0 / 90 / 180 / 270)"
-              value={String(draft.settings.yes.videoRotate)}
-              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, videoRotate: Number(v) || 0 } } }))}
-            />
           </div>
           <div className="space-y-4">
             <h2 className="font-display text-xl">Timing</h2>
@@ -435,11 +410,6 @@ function Dashboard({ onLocked }: { onLocked: () => void }) {
               label="Fade duration (ms)"
               value={String(draft.settings.timing.fadeMs)}
               onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, timing: { ...d.settings.timing, fadeMs: Number(v) || 300 } } }))}
-            />
-            <Field
-              label="Pause before video (ms)"
-              value={String(draft.settings.yes.pauseMs)}
-              onChange={(v) => update((d) => ({ ...d, settings: { ...d.settings, yes: { ...d.settings.yes, pauseMs: Number(v) || 0 } } }))}
             />
           </div>
         </div>

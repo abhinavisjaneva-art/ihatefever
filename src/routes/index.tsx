@@ -3,7 +3,7 @@ import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useExperience, track } from "@/lib/experience-store";
 import { SceneView } from "@/components/experience/SceneView";
-import { Proposal, YesSequence, Ending } from "@/components/experience/Proposal";
+import { Proposal, Ending } from "@/components/experience/Proposal";
 import { Soundtrack } from "@/components/experience/Soundtrack";
 import { useAutoHideCursor, useLargeScreen } from "@/hooks/use-experience-ui";
 
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: ExperiencePage,
 });
 
-type Phase = "opening" | "scenes" | "proposal" | "yes" | "ending";
+type Phase = "opening" | "scenes" | "proposal" | "ending";
 
 function ExperiencePage() {
   const { preview } = useSearch({ from: "/" });
@@ -103,9 +103,9 @@ function ExperiencePage() {
         loop={settings.music.loop}
         fadeInMs={settings.music.fadeInMs}
         playing={phase !== "opening"}
-        fadeOut={phase === "yes" || phase === "ending"}
+        fadeOut={phase === "ending"}
         fadeOutMs={settings.music.fadeOutMs}
-        visible={!cursorHidden && phase !== "opening" && phase !== "yes"}
+        visible={!cursorHidden && phase !== "opening"}
       />
 
       <AnimatePresence mode="wait">
@@ -148,16 +148,6 @@ function ExperiencePage() {
             onNo={(stage) => void track("no", { stage })}
             onYes={() => {
               void track("yes");
-              setPhase("yes");
-            }}
-          />
-        )}
-
-        {phase === "yes" && (
-          <YesSequence
-            key="yes"
-            settings={settings}
-            onFinished={() => {
               localStorage.setItem("exp_completed", "1");
               void track("complete");
               setPhase("ending");

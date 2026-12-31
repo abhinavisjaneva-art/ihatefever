@@ -43,10 +43,9 @@ export type Settings = {
     noLabel: string;
     stages: ProposalStage[];
   };
-  yes: { sentence: string; pauseMs: number; videoUrl: string; videoIntro: string; videoRotate: number };
   ending: { startAgainLabel: string; continueLabel: string };
   music: { url: string; volume: number; loop: boolean; fadeInMs: number; fadeOutMs: number };
-  timing: { fadeMs: number; firstRunDelays: boolean; videoDelayMs: number };
+  timing: { fadeMs: number; firstRunDelays: boolean };
 };
 
 export type Experience = { scenes: Scene[]; settings: Settings };
@@ -92,16 +91,9 @@ export const DEFAULT_SETTINGS: Settings = {
     noLabel: "NO",
     stages: stageMessages.map((message, i) => ({ ...stageCurve(i), message })),
   },
-  yes: {
-    sentence: "I was hoping you'd say that.",
-    pauseMs: 2600,
-    videoUrl: "",
-    videoIntro: "Here is a message for you.",
-    videoRotate: 90,
-  },
   ending: { startAgainLabel: "Start Again", continueLabel: "Continue" },
   music: { url: irisAsset.url, volume: 0.45, loop: true, fadeInMs: 2500, fadeOutMs: 500 },
-  timing: { fadeMs: 300, firstRunDelays: false, videoDelayMs: 600 },
+  timing: { fadeMs: 300, firstRunDelays: false },
 };
 
 export const DEFAULT_EXPERIENCE: Experience = {
@@ -128,7 +120,6 @@ export function normalizeExperience(data: unknown): Experience {
       ...s,
       opening: { ...DEFAULT_SETTINGS.opening, ...s.opening },
       proposal: { ...DEFAULT_SETTINGS.proposal, ...s.proposal },
-      yes: { ...DEFAULT_SETTINGS.yes, ...s.yes },
       ending: { ...DEFAULT_SETTINGS.ending, ...s.ending },
       music: { ...DEFAULT_SETTINGS.music, ...s.music },
       timing: { ...DEFAULT_SETTINGS.timing, ...s.timing },
