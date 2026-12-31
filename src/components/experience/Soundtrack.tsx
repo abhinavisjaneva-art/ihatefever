@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { assetUrl } from "@/lib/asset-url";
 import { isSfxMuted, playSfx, setSfxMuted } from "@/lib/sfx";
 
 type Props = {
@@ -120,7 +121,7 @@ export function Soundtrack({
     <>
       <audio
         ref={ref}
-        src={url}
+        src={assetUrl(url)}
         loop={loop}
         preload="auto"
         onTimeUpdate={(e) => {

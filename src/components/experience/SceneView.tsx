@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import type { Scene } from "@/data/experience";
 import { SceneStage } from "./SceneStage";
+import { assetUrl } from "@/lib/asset-url";
 
 /** Renders one recreated slide. Media is keyed by scene id so GIFs replay on revisit. */
 export function SceneView({ scene, fadeMs }: { scene: Scene; fadeMs: number }) {
@@ -64,7 +65,7 @@ export function SceneView({ scene, fadeMs }: { scene: Scene; fadeMs: number }) {
             {scene.media.type === "video" ? (
               <video
                 key={`${scene.id}-media`}
-                src={scene.media.url}
+                src={assetUrl(scene.media.url)}
                 autoPlay
                 muted
                 loop
@@ -74,7 +75,7 @@ export function SceneView({ scene, fadeMs }: { scene: Scene; fadeMs: number }) {
             ) : (
               <img
                 key={`${scene.id}-media`}
-                src={`${scene.media.url}${scene.media.url.includes("?") ? "&" : "?"}r=${scene.id}`}
+                src={`${assetUrl(scene.media.url)}${scene.media.url.includes("?") ? "&" : "?"}r=${scene.id}`}
                 alt={scene.title}
                 loading="lazy"
                 className="h-full w-full object-cover"

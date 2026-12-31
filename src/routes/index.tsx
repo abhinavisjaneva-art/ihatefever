@@ -6,6 +6,7 @@ import { SceneView } from "@/components/experience/SceneView";
 import { Proposal, Ending } from "@/components/experience/Proposal";
 import { Soundtrack } from "@/components/experience/Soundtrack";
 import { useAutoHideCursor } from "@/hooks/use-experience-ui";
+import { assetUrl } from "@/lib/asset-url";
 import { playSfx, preloadSfx, unlockSfx } from "@/lib/sfx";
 
 export const Route = createFileRoute("/")({
@@ -90,7 +91,7 @@ function ExperiencePage() {
       const m = scenes[i]?.media;
       if (m?.type === "image") {
         const img = new Image();
-        img.src = m.url;
+        img.src = assetUrl(m.url);
       }
     });
   }, [index, scenes]);

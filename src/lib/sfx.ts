@@ -1,3 +1,5 @@
+import { assetUrl } from "@/lib/asset-url";
+
 export type SfxName = "begin" | "page" | "hover" | "no" | "yes" | "mute";
 
 const SFX: Record<SfxName, { src: string; volume: number }> = {
@@ -36,7 +38,7 @@ export function preloadSfx() {
   reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   (Object.keys(SFX) as SfxName[]).forEach((name) => {
     if (pool.has(name)) return;
-    const audio = new Audio(SFX[name].src);
+    const audio = new Audio(assetUrl(SFX[name].src));
     audio.preload = "auto";
     audio.volume = SFX[name].volume;
     pool.set(name, audio);
@@ -55,7 +57,7 @@ export function playSfx(name: SfxName) {
   if (name === "hover" && reducedMotion) return;
   const spec = SFX[name];
   const base = pool.get(name);
-  const node = base ? (base.cloneNode(true) as HTMLAudioElement) : new Audio(spec.src);
+  const node = base ? (base.cloneNode(true) as HTMLAudioElement) : new Audio(assetUrl(spec.src));
   node.volume = spec.volume;
   void node.play().catch(() => undefined);
 }

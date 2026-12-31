@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { SceneElement } from "@/data/experience";
+import { assetUrl } from "@/lib/asset-url";
 
 /** Slide canvas in PowerPoint coordinates (16:9 at 1600x900). */
 export const STAGE_W = 1600;
@@ -110,9 +111,9 @@ function Media({ el, replayKey }: { el: SceneElement; replayKey: string }) {
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {el.kind === "video" ? (
-        <video key={replayKey} src={el.url} autoPlay muted loop playsInline style={inner} />
+        <video key={replayKey} src={assetUrl(el.url)} autoPlay muted loop playsInline style={inner} />
       ) : (
-        <img key={replayKey} src={el.url} alt="" draggable={false} style={inner} />
+        <img key={replayKey} src={assetUrl(el.url)} alt="" draggable={false} style={inner} />
       )}
     </div>
   );
